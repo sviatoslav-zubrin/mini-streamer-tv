@@ -13,6 +13,9 @@ extension RepositoryError {
       self = .cancelled
     case is URLError:
       self = .unavailable
+    case FixtureError.noFixture:
+      // The fixture equivalent of an HTTP 404.
+      self = .notFound
     case is DecodingError, is FixtureError:
       self = .invalidData
     default:

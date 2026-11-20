@@ -8,4 +8,6 @@ protocol CatalogDataSource: Sendable {
   func topRatedTVShows() async throws -> PagedResponseDTO<TVShowDTO>
   func discoverMovies(genreID: Int) async throws -> PagedResponseDTO<MovieDTO>
   func movieGenres() async throws -> GenreListDTO
+  func movieDetail(id: Int) async throws -> MovieDetailDTO
+  func tvShowDetail(id: Int) async throws -> TVShowDetailDTO
 }

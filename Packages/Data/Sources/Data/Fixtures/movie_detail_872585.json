@@ -1,0 +1,162 @@
+{
+  "adult": false,
+  "backdrop_path": "/fixture-oppenheimer-backdrop.jpg",
+  "budget": 0,
+  "genres": [
+    {
+      "id": 18,
+      "name": "Drama"
+    },
+    {
+      "id": 36,
+      "name": "History"
+    }
+  ],
+  "homepage": "",
+  "id": 872585,
+  "original_language": "en",
+  "original_title": "Oppenheimer",
+  "overview": "The story of the physicist who led the project to build the first atomic bomb.",
+  "popularity": 100.0,
+  "poster_path": "/fixture-oppenheimer-poster.jpg",
+  "release_date": "2023-07-19",
+  "revenue": 0,
+  "runtime": 181,
+  "status": "Released",
+  "tagline": "The world forever changes.",
+  "title": "Oppenheimer",
+  "video": false,
+  "vote_average": 8.1,
+  "vote_count": 10000,
+  "credits": {
+    "cast": [
+      {
+        "adult": false,
+        "cast_id": 1,
+        "character": "J. Robert Oppenheimer",
+        "credit_id": "fixture-credit-900013",
+        "gender": 0,
+        "id": 900013,
+        "known_for_department": "Acting",
+        "name": "Cillian Murphy",
+        "order": 0,
+        "original_name": "Cillian Murphy",
+        "popularity": 20.0,
+        "profile_path": "/fixture-cillian-murphy-profile.jpg"
+      },
+      {
+        "adult": false,
+        "cast_id": 2,
+        "character": "Kitty Oppenheimer",
+        "credit_id": "fixture-credit-900014",
+        "gender": 0,
+        "id": 900014,
+        "known_for_department": "Acting",
+        "name": "Emily Blunt",
+        "order": 1,
+        "original_name": "Emily Blunt",
+        "popularity": 21.7,
+        "profile_path": "/fixture-emily-blunt-profile.jpg"
+      },
+      {
+        "adult": false,
+        "cast_id": 3,
+        "character": "Leslie Groves",
+        "credit_id": "fixture-credit-900015",
+        "gender": 0,
+        "id": 900015,
+        "known_for_department": "Acting",
+        "name": "Matt Damon",
+        "order": 2,
+        "original_name": "Matt Damon",
+        "popularity": 23.4,
+        "profile_path": "/fixture-matt-damon-profile.jpg"
+      },
+      {
+        "adult": false,
+        "cast_id": 4,
+        "character": "Lewis Strauss",
+        "credit_id": "fixture-credit-900016",
+        "gender": 0,
+        "id": 900016,
+        "known_for_department": "Acting",
+        "name": "Robert Downey Jr.",
+        "order": 3,
+        "original_name": "Robert Downey Jr.",
+        "popularity": 25.1,
+        "profile_path": "/fixture-robert-downey-jr-profile.jpg"
+      },
+      {
+        "adult": false,
+        "cast_id": 5,
+        "character": "Jean Tatlock",
+        "credit_id": "fixture-credit-900017",
+        "gender": 0,
+        "id": 900017,
+        "known_for_department": "Acting",
+        "name": "Florence Pugh",
+        "order": 4,
+        "original_name": "Florence Pugh",
+        "popularity": 26.8,
+        "profile_path": "/fixture-florence-pugh-profile.jpg"
+      },
+      {
+        "adult": false,
+        "cast_id": 6,
+        "character": "Ernest Lawrence",
+        "credit_id": "fixture-credit-900018",
+        "gender": 0,
+        "id": 900018,
+        "known_for_department": "Acting",
+        "name": "Josh Hartnett",
+        "order": 5,
+        "original_name": "Josh Hartnett",
+        "popularity": 28.5,
+        "profile_path": "/fixture-josh-hartnett-profile.jpg"
+      },
+      {
+        "adult": false,
+        "cast_id": 7,
+        "character": "Boris Pash",
+        "credit_id": "fixture-credit-900019",
+        "gender": 0,
+        "id": 900019,
+        "known_for_department": "Acting",
+        "name": "Casey Affleck",
+        "order": 6,
+        "original_name": "Casey Affleck",
+        "popularity": 30.2,
+        "profile_path": "/fixture-casey-affleck-profile.jpg"
+      },
+      {
+        "adult": false,
+        "cast_id": 8,
+        "character": "David Hill",
+        "credit_id": "fixture-credit-900020",
+        "gender": 0,
+        "id": 900020,
+        "known_for_department": "Acting",
+        "name": "Rami Malek",
+        "order": 7,
+        "original_name": "Rami Malek",
+        "popularity": 31.9,
+        "profile_path": "/fixture-rami-malek-profile.jpg"
+      },
+      {
+        "adult": false,
+        "cast_id": 9,
+        "character": "Niels Bohr",
+        "credit_id": "fixture-credit-900021",
+        "gender": 0,
+        "id": 900021,
+        "known_for_department": "Acting",
+        "name": "Kenneth Branagh",
+        "order": 8,
+        "original_name": "Kenneth Branagh",
+        "popularity": 33.6,
+        "profile_path": "/fixture-kenneth-branagh-profile.jpg"
+      }
+    ],
+    "crew": []
+  }
+}

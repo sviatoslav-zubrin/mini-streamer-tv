@@ -93,4 +93,15 @@ struct StubCatalogDataSource: CatalogDataSource {
     if case .failure(let error) = result { throw error.underlying }
     return GenreListDTO(genres: [])
   }
+
+  /// `.empty` behaves like a title that doesn't exist.
+  func movieDetail(id: Int) async throws -> MovieDetailDTO {
+    if case .failure(let error) = result { throw error.underlying }
+    throw FixtureError.noFixture("movie \(id)")
+  }
+
+  func tvShowDetail(id: Int) async throws -> TVShowDetailDTO {
+    if case .failure(let error) = result { throw error.underlying }
+    throw FixtureError.noFixture("tv \(id)")
+  }
 }

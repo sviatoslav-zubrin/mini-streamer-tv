@@ -9,6 +9,12 @@ public enum DataFactory {
     DefaultHomeRepository(dataSource: FixtureCatalogDataSource())
   }
 
+  /// Detail repository backed by the bundled TMDB fixtures. Titles without a
+  /// detail fixture throw `RepositoryError.notFound`.
+  public static func fixtureMediaDetailRepository() -> any MediaDetailRepository {
+    DefaultMediaDetailRepository(dataSource: FixtureCatalogDataSource())
+  }
+
   public static func imageURLResolver() -> any ImageURLResolver {
     TMDBImageURLResolver()
   }

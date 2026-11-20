@@ -1,0 +1,152 @@
+{
+  "adult": false,
+  "backdrop_path": "/fixture-breaking-bad-backdrop.jpg",
+  "episode_run_time": [
+    45,
+    47
+  ],
+  "first_air_date": "2008-01-20",
+  "genres": [
+    {
+      "id": 18,
+      "name": "Drama"
+    },
+    {
+      "id": 80,
+      "name": "Crime"
+    }
+  ],
+  "homepage": "",
+  "id": 1396,
+  "in_production": false,
+  "name": "Breaking Bad",
+  "number_of_episodes": 62,
+  "number_of_seasons": 5,
+  "original_language": "en",
+  "original_name": "Breaking Bad",
+  "overview": "A chemistry teacher with a terminal diagnosis turns to making methamphetamine.",
+  "popularity": 100.0,
+  "poster_path": "/fixture-breaking-bad-poster.jpg",
+  "status": "Ended",
+  "tagline": "",
+  "type": "Scripted",
+  "vote_average": 8.9,
+  "vote_count": 5000,
+  "credits": {
+    "cast": [
+      {
+        "adult": false,
+        "cast_id": 1,
+        "character": "Walter White",
+        "credit_id": "fixture-credit-900036",
+        "gender": 0,
+        "id": 900036,
+        "known_for_department": "Acting",
+        "name": "Bryan Cranston",
+        "order": 0,
+        "original_name": "Bryan Cranston",
+        "popularity": 20.0,
+        "profile_path": "/fixture-bryan-cranston-profile.jpg"
+      },
+      {
+        "adult": false,
+        "cast_id": 2,
+        "character": "Jesse Pinkman",
+        "credit_id": "fixture-credit-900037",
+        "gender": 0,
+        "id": 900037,
+        "known_for_department": "Acting",
+        "name": "Aaron Paul",
+        "order": 1,
+        "original_name": "Aaron Paul",
+        "popularity": 21.7,
+        "profile_path": "/fixture-aaron-paul-profile.jpg"
+      },
+      {
+        "adult": false,
+        "cast_id": 3,
+        "character": "Skyler White",
+        "credit_id": "fixture-credit-900038",
+        "gender": 0,
+        "id": 900038,
+        "known_for_department": "Acting",
+        "name": "Anna Gunn",
+        "order": 2,
+        "original_name": "Anna Gunn",
+        "popularity": 23.4,
+        "profile_path": "/fixture-anna-gunn-profile.jpg"
+      },
+      {
+        "adult": false,
+        "cast_id": 4,
+        "character": "Walter White Jr.",
+        "credit_id": "fixture-credit-900039",
+        "gender": 0,
+        "id": 900039,
+        "known_for_department": "Acting",
+        "name": "RJ Mitte",
+        "order": 3,
+        "original_name": "RJ Mitte",
+        "popularity": 25.1,
+        "profile_path": "/fixture-rj-mitte-profile.jpg"
+      },
+      {
+        "adult": false,
+        "cast_id": 5,
+        "character": "Hank Schrader",
+        "credit_id": "fixture-credit-900040",
+        "gender": 0,
+        "id": 900040,
+        "known_for_department": "Acting",
+        "name": "Dean Norris",
+        "order": 4,
+        "original_name": "Dean Norris",
+        "popularity": 26.8,
+        "profile_path": "/fixture-dean-norris-profile.jpg"
+      },
+      {
+        "adult": false,
+        "cast_id": 6,
+        "character": "Marie Schrader",
+        "credit_id": "fixture-credit-900041",
+        "gender": 0,
+        "id": 900041,
+        "known_for_department": "Acting",
+        "name": "Betsy Brandt",
+        "order": 5,
+        "original_name": "Betsy Brandt",
+        "popularity": 28.5,
+        "profile_path": "/fixture-betsy-brandt-profile.jpg"
+      },
+      {
+        "adult": false,
+        "cast_id": 7,
+        "character": "Saul Goodman",
+        "credit_id": "fixture-credit-900042",
+        "gender": 0,
+        "id": 900042,
+        "known_for_department": "Acting",
+        "name": "Bob Odenkirk",
+        "order": 6,
+        "original_name": "Bob Odenkirk",
+        "popularity": 30.2,
+        "profile_path": "/fixture-bob-odenkirk-profile.jpg"
+      },
+      {
+        "adult": false,
+        "cast_id": 8,
+        "character": "Gustavo Fring",
+        "credit_id": "fixture-credit-900043",
+        "gender": 0,
+        "id": 900043,
+        "known_for_department": "Acting",
+        "name": "Giancarlo Esposito",
+        "order": 7,
+        "original_name": "Giancarlo Esposito",
+        "popularity": 31.9,
+        "profile_path": "/fixture-giancarlo-esposito-profile.jpg"
+      }
+    ],
+    "crew": []
+  }
+}

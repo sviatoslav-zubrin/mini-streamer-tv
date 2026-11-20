@@ -1,0 +1,152 @@
+{
+  "adult": false,
+  "backdrop_path": "/fixture-inception-backdrop.jpg",
+  "budget": 0,
+  "genres": [
+    {
+      "id": 28,
+      "name": "Action"
+    },
+    {
+      "id": 878,
+      "name": "Science Fiction"
+    },
+    {
+      "id": 12,
+      "name": "Adventure"
+    }
+  ],
+  "homepage": "",
+  "id": 27205,
+  "original_language": "en",
+  "original_title": "Inception",
+  "overview": "A thief who steals secrets through dreams is offered a chance to erase his past.",
+  "popularity": 100.0,
+  "poster_path": "/fixture-inception-poster.jpg",
+  "release_date": "2010-07-15",
+  "revenue": 0,
+  "runtime": 148,
+  "status": "Released",
+  "tagline": "Your mind is the scene of the crime.",
+  "title": "Inception",
+  "video": false,
+  "vote_average": 8.4,
+  "vote_count": 10000,
+  "credits": {
+    "cast": [
+      {
+        "adult": false,
+        "cast_id": 1,
+        "character": "Dom Cobb",
+        "credit_id": "fixture-credit-900022",
+        "gender": 0,
+        "id": 900022,
+        "known_for_department": "Acting",
+        "name": "Leonardo DiCaprio",
+        "order": 0,
+        "original_name": "Leonardo DiCaprio",
+        "popularity": 20.0,
+        "profile_path": "/fixture-leonardo-dicaprio-profile.jpg"
+      },
+      {
+        "adult": false,
+        "cast_id": 2,
+        "character": "Arthur",
+        "credit_id": "fixture-credit-900023",
+        "gender": 0,
+        "id": 900023,
+        "known_for_department": "Acting",
+        "name": "Joseph Gordon-Levitt",
+        "order": 1,
+        "original_name": "Joseph Gordon-Levitt",
+        "popularity": 21.7,
+        "profile_path": "/fixture-joseph-gordon-levitt-profile.jpg"
+      },
+      {
+        "adult": false,
+        "cast_id": 3,
+        "character": "Ariadne",
+        "credit_id": "fixture-credit-900024",
+        "gender": 0,
+        "id": 900024,
+        "known_for_department": "Acting",
+        "name": "Elliot Page",
+        "order": 2,
+        "original_name": "Elliot Page",
+        "popularity": 23.4,
+        "profile_path": "/fixture-elliot-page-profile.jpg"
+      },
+      {
+        "adult": false,
+        "cast_id": 4,
+        "character": "Eames",
+        "credit_id": "fixture-credit-900025",
+        "gender": 0,
+        "id": 900025,
+        "known_for_department": "Acting",
+        "name": "Tom Hardy",
+        "order": 3,
+        "original_name": "Tom Hardy",
+        "popularity": 25.1,
+        "profile_path": "/fixture-tom-hardy-profile.jpg"
+      },
+      {
+        "adult": false,
+        "cast_id": 5,
+        "character": "Saito",
+        "credit_id": "fixture-credit-900026",
+        "gender": 0,
+        "id": 900026,
+        "known_for_department": "Acting",
+        "name": "Ken Watanabe",
+        "order": 4,
+        "original_name": "Ken Watanabe",
+        "popularity": 26.8,
+        "profile_path": "/fixture-ken-watanabe-profile.jpg"
+      },
+      {
+        "adult": false,
+        "cast_id": 6,
+        "character": "Robert Fischer",
+        "credit_id": "fixture-credit-900027",
+        "gender": 0,
+        "id": 900027,
+        "known_for_department": "Acting",
+        "name": "Cillian Murphy",
+        "order": 5,
+        "original_name": "Cillian Murphy",
+        "popularity": 28.5,
+        "profile_path": "/fixture-cillian-murphy-profile.jpg"
+      },
+      {
+        "adult": false,
+        "cast_id": 7,
+        "character": "Mal",
+        "credit_id": "fixture-credit-900028",
+        "gender": 0,
+        "id": 900028,
+        "known_for_department": "Acting",
+        "name": "Marion Cotillard",
+        "order": 6,
+        "original_name": "Marion Cotillard",
+        "popularity": 30.2,
+        "profile_path": "/fixture-marion-cotillard-profile.jpg"
+      },
+      {
+        "adult": false,
+        "cast_id": 8,
+        "character": "Professor Miles",
+        "credit_id": "fixture-credit-900029",
+        "gender": 0,
+        "id": 900029,
+        "known_for_department": "Acting",
+        "name": "Michael Caine",
+        "order": 7,
+        "original_name": "Michael Caine",
+        "popularity": 31.9,
+        "profile_path": "/fixture-michael-caine-profile.jpg"
+      }
+    ],
+    "crew": []
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "adult": false,
+  "backdrop_path": "/fixture-the-last-of-us-backdrop.jpg",
+  "episode_run_time": [],
+  "first_air_date": "2023-01-15",
+  "genres": [
+    {
+      "id": 18,
+      "name": "Drama"
+    },
+    {
+      "id": 10765,
+      "name": "Sci-Fi & Fantasy"
+    }
+  ],
+  "homepage": "",
+  "id": 100088,
+  "in_production": true,
+  "name": "The Last of Us",
+  "number_of_episodes": 16,
+  "number_of_seasons": 2,
+  "original_language": "en",
+  "original_name": "The Last of Us",
+  "overview": "A hardened survivor escorts a teenage girl across a post-pandemic America.",
+  "popularity": 100.0,
+  "poster_path": "/fixture-the-last-of-us-poster.jpg",
+  "status": "Returning Series",
+  "tagline": "",
+  "type": "Scripted",
+  "vote_average": 8.6,
+  "vote_count": 5000,
+  "credits": {
+    "cast": [
+      {
+        "adult": false,
+        "cast_id": 1,
+        "character": "Joel Miller",
+        "credit_id": "fixture-credit-900030",
+        "gender": 0,
+        "id": 900030,
+        "known_for_department": "Acting",
+        "name": "Pedro Pascal",
+        "order": 0,
+        "original_name": "Pedro Pascal",
+        "popularity": 20.0,
+        "profile_path": "/fixture-pedro-pascal-profile.jpg"
+      },
+      {
+        "adult": false,
+        "cast_id": 2,
+        "character": "Ellie Williams",
+        "credit_id": "fixture-credit-900031",
+        "gender": 0,
+        "id": 900031,
+        "known_for_department": "Acting",
+        "name": "Bella Ramsey",
+        "order": 1,
+        "original_name": "Bella Ramsey",
+        "popularity": 21.7,
+        "profile_path": "/fixture-bella-ramsey-profile.jpg"
+      },
+      {
+        "adult": false,
+        "cast_id": 3,
+        "character": "Tommy Miller",
+        "credit_id": "fixture-credit-900032",
+        "gender": 0,
+        "id": 900032,
+        "known_for_department": "Acting",
+        "name": "Gabriel Luna",
+        "order": 2,
+        "original_name": "Gabriel Luna",
+        "popularity": 23.4,
+        "profile_path": "/fixture-gabriel-luna-profile.jpg"
+      },
+      {
+        "adult": false,
+        "cast_id": 4,
+        "character": "Dina",
+        "credit_id": "fixture-credit-900033",
+        "gender": 0,
+        "id": 900033,
+        "known_for_department": "Acting",
+        "name": "Isabela Merced",
+        "order": 3,
+        "original_name": "Isabela Merced",
+        "popularity": 25.1,
+        "profile_path": "/fixture-isabela-merced-profile.jpg"
+      },
+      {
+        "adult": false,
+        "cast_id": 5,
+        "character": "Abby",
+        "credit_id": "fixture-credit-900034",
+        "gender": 0,
+        "id": 900034,
+        "known_for_department": "Acting",
+        "name": "Kaitlyn Dever",
+        "order": 4,
+        "original_name": "Kaitlyn Dever",
+        "popularity": 26.8,
+        "profile_path": "/fixture-kaitlyn-dever-profile.jpg"
+      },
+      {
+        "adult": false,
+        "cast_id": 6,
+        "character": "Bill",
+        "credit_id": "fixture-credit-900035",
+        "gender": 0,
+        "id": 900035,
+        "known_for_department": "Acting",
+        "name": "Nick Offerman",
+        "order": 5,
+        "original_name": "Nick Offerman",
+        "popularity": 28.5,
+        "profile_path": "/fixture-nick-offerman-profile.jpg"
+      }
+    ],
+    "crew": []
+  }
+}
