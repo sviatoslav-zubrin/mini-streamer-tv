@@ -19,7 +19,8 @@ struct MiniStreamerTVApp: App {
 
   var body: some Scene {
     WindowGroup {
-      HomeView(viewModel: homeViewModel)
+      // TODO: push Detail on selection (next change: navigation in RootView).
+      HomeView(viewModel: homeViewModel, onSelect: { _ in })
         .environment(\.imageURLResolver, imageURLResolver)
         .environment(\.imageLoader, imageLoader)
         .preferredColorScheme(.dark)

@@ -8,9 +8,6 @@ struct FeaturedBanner<Actions: View>: View {
   let item: MediaItem
   private let actions: Actions
 
-  @Environment(\.imageURLResolver) private var resolver
-  @Environment(\.displayScale) private var displayScale
-
   init(item: MediaItem, @ViewBuilder actions: () -> Actions) {
     self.item = item
     self.actions = actions()
@@ -41,20 +38,7 @@ struct FeaturedBanner<Actions: View>: View {
     .padding(.horizontal, Layout.screenHorizontalInset)
     .padding(.bottom, Layout.screenVerticalInset)
     .frame(maxWidth: .infinity, minHeight: Layout.bannerHeight, alignment: .bottomLeading)
-    .background { backdrop }
-  }
-
-  private var backdrop: some View {
-    GeometryReader { proxy in
-      RemoteImage(
-        url: resolver.url(for: item.backdrop, pointWidth: proxy.size.width, displayScale: displayScale),
-        size: proxy.size
-      ) {
-        Rectangle().fill(Palette.placeholder)
-      }
-      .overlay { Rectangle().fill(Palette.scrim) }
-    }
-    .accessibilityHidden(true)
+    .background { BackdropView(asset: item.backdrop) }
   }
 
   /// e.g. "2024 · Series · ★ 8.1"

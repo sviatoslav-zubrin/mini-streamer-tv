@@ -10,14 +10,30 @@ import SwiftUI
 /// - The banner and every row are focus sections, so up/down always moves
 ///   between them, even when nothing is directly above/below the focused card.
 /// - Each `CarouselRow` remembers its last focused card (see `CarouselRow`).
+/// - Returning from Detail puts focus back on the selected card or banner button
+///   (see `restoreFocus()`).
 /// - The Menu button isn't overridden: on the root screen it must leave the app.
 public struct HomeView: View {
+  /// Where the last selection came from. The ViewModel keeps *which* title was
+  /// selected (domain state); *where on screen* it was is view state and lives here.
+  private enum SelectionSource: Equatable {
+    case banner
+    case shelf(Shelf.ID)
+  }
+
   private let viewModel: HomeViewModel
+  private let onSelect: (MediaItem) -> Void
 
   @FocusState private var isBannerFocused: Bool
+  @State private var selectionSource: SelectionSource?
+  /// One-shot focus requests per shelf; each `CarouselRow` clears its entry once applied.
+  @State private var focusRequests: [Shelf.ID: MediaID] = [:]
 
-  public init(viewModel: HomeViewModel) {
+  /// - Parameter onSelect: Called when the user picks a title. The app's navigation
+  ///   shell decides what happens (push Detail); Home only reports the intent.
+  public init(viewModel: HomeViewModel, onSelect: @escaping (MediaItem) -> Void) {
     self.viewModel = viewModel
+    self.onSelect = onSelect
   }
 
   public var body: some View {
@@ -46,7 +62,7 @@ public struct HomeView: View {
       LazyVStack(alignment: .leading, spacing: Layout.rowSpacing) {
         FeaturedBanner(item: feed.featured) {
           Button("More Info") {
-            viewModel.send(.select(feed.featured.id))
+            select(feed.featured, from: .banner)
           }
           .focused($isBannerFocused)
           .accessibilityIdentifier("home.featured.moreInfo")
@@ -54,9 +70,9 @@ public struct HomeView: View {
         .focusSection()
 
         ForEach(feed.shelves) { shelf in
-          CarouselRow(title: shelf.title, items: shelf.items) { item in
+          CarouselRow(title: shelf.title, items: shelf.items, focusRequest: focusRequest(for: shelf.id)) { item in
             MediaCard(item: item) {
-              viewModel.send(.select(item.id))
+              select(item, from: .shelf(shelf.id))
             }
           }
           .accessibilityElement(children: .contain)
@@ -70,6 +86,36 @@ public struct HomeView: View {
     // carousels can scroll all the way to the edge of the TV.
     .ignoresSafeArea(edges: [.horizontal, .top])
     .defaultFocus($isBannerFocused, true)
+    // Fires on first appearance and again when Detail is popped.
+    .onAppear(perform: restoreFocus)
+  }
+
+  private func select(_ item: MediaItem, from source: SelectionSource) {
+    selectionSource = source
+    viewModel.send(.select(item.id))
+    onSelect(item)
+  }
+
+  /// Puts focus back where the user was before opening Detail.
+  ///
+  /// tvOS often restores focus after a navigation pop by itself, but not reliably:
+  /// it fails if Home's views were rebuilt or the card was a lazy cell that got
+  /// unloaded. Driving it from the last selection makes it deterministic.
+  private func restoreFocus() {
+    guard let itemID = viewModel.lastSelectedItemID, let selectionSource else { return }
+    switch selectionSource {
+    case .banner:
+      isBannerFocused = true
+    case .shelf(let shelfID):
+      focusRequests[shelfID] = itemID
+    }
+  }
+
+  private func focusRequest(for shelfID: Shelf.ID) -> Binding<MediaID?> {
+    Binding(
+      get: { focusRequests[shelfID] },
+      set: { focusRequests[shelfID] = $0 }
+    )
   }
 }
 
@@ -97,6 +143,6 @@ private struct HomeErrorView: View {
 }
 
 #Preview {
-  HomeView(viewModel: HomeViewModel(repository: PreviewHomeRepository()))
+  HomeView(viewModel: HomeViewModel(repository: PreviewHomeRepository()), onSelect: { _ in })
 }
 #endif
