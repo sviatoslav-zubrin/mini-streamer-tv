@@ -15,6 +15,11 @@ public enum DataFactory {
     DefaultMediaDetailRepository(dataSource: FixtureCatalogDataSource())
   }
 
+  /// Maps every title to Apple's public HLS sample stream.
+  public static func playbackSourceProvider() -> any PlaybackSourceProvider {
+    SampleStreamPlaybackSourceProvider()
+  }
+
   public static func imageURLResolver() -> any ImageURLResolver {
     TMDBImageURLResolver()
   }
