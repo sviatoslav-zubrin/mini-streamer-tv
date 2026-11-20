@@ -1,0 +1,44 @@
+import CoreGraphics
+
+/// Shared layout constants. Views should use these instead of hard-coded numbers.
+public enum Layout {
+  #if os(tvOS)
+  // 10-foot UI: tvOS renders a 1920×1080 pt canvas viewed from across the room,
+  // so cards, gaps and insets are much larger than on iOS.
+
+  /// Apple's recommended tvOS safe area: TVs may crop (overscan) the screen edges,
+  /// so text and the first card start this far in from the left/right edge.
+  public static let screenHorizontalInset: CGFloat = 80
+  public static let screenVerticalInset: CGFloat = 60
+
+  public static let posterSize = CGSize(width: 250, height: 375)
+  public static let cardSpacing: CGFloat = 40
+  public static let rowSpacing: CGFloat = 60
+  public static let rowTitleSpacing: CGFloat = 16
+  public static let bannerHeight: CGFloat = 760
+  public static let bannerTextMaxWidth: CGFloat = 900
+
+  /// How much a focused card grows. Large enough to read from the couch, small
+  /// enough not to overlap the neighbouring cards at `cardSpacing`.
+  public static let focusScale: CGFloat = 1.1
+  #else
+  public static let screenHorizontalInset: CGFloat = 20
+  public static let screenVerticalInset: CGFloat = 16
+
+  public static let posterSize = CGSize(width: 120, height: 180)
+  public static let cardSpacing: CGFloat = 12
+  public static let rowSpacing: CGFloat = 28
+  public static let rowTitleSpacing: CGFloat = 8
+  public static let bannerHeight: CGFloat = 420
+  public static let bannerTextMaxWidth: CGFloat = 600
+
+  public static let focusScale: CGFloat = 1.0
+  #endif
+
+  public static let cardCornerRadius: CGFloat = 12
+
+  /// Vertical room inside a carousel so a scaled-up card and its shadow aren't cut off.
+  public static var focusOverflow: CGFloat {
+    posterSize.height * (focusScale - 1) / 2 + 24
+  }
+}
