@@ -101,6 +101,10 @@ public struct HomeView: View {
   /// tvOS often restores focus after a navigation pop by itself, but not reliably:
   /// it fails if Home's views were rebuilt or the card was a lazy cell that got
   /// unloaded. Driving it from the last selection makes it deterministic.
+  ///
+  /// Verified on the tvOS simulator: for a plain Detail push/pop the system's own
+  /// restoration already lands on the right card, so the UI tests pass with or
+  /// without this. It's kept as a safety net for the rebuilt-view cases above.
   private func restoreFocus() {
     guard let itemID = viewModel.lastSelectedItemID, let selectionSource else { return }
     switch selectionSource {
