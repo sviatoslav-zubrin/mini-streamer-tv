@@ -14,13 +14,13 @@ import SwiftUI
 struct MiniStreamerTVApp: App {
   // Composition root: the only place that knows concrete implementations.
   @State private var homeViewModel = HomeViewModel(repository: DataFactory.fixtureHomeRepository())
+  private let detailRepository = DataFactory.fixtureMediaDetailRepository()
   private let imageURLResolver = DataFactory.imageURLResolver()
   private let imageLoader = ImageLoader()
 
   var body: some Scene {
     WindowGroup {
-      // TODO: push Detail on selection (next change: navigation in RootView).
-      HomeView(viewModel: homeViewModel, onSelect: { _ in })
+      RootView(homeViewModel: homeViewModel, detailRepository: detailRepository)
         .environment(\.imageURLResolver, imageURLResolver)
         .environment(\.imageLoader, imageLoader)
         .preferredColorScheme(.dark)
