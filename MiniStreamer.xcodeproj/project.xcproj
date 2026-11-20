@@ -10,6 +10,21 @@
       "Base",
     ],
   },
+  "packages": [
+    {
+      "kind": "local",
+      "path": "Packages/Data",
+    }, {
+      "kind": "local",
+      "path": "Packages/Domain",
+    }, {
+      "kind": "local",
+      "path": "Packages/DesignSystem",
+    }, {
+      "kind": "local",
+      "path": "Packages/Features",
+    },
+  ],
   "files": [
     { "path": "CLAUDE.md" },
     { "kind": "folder", "path": "MiniStreamer", "target-membership": [ "MiniStreamer" ] },
@@ -18,14 +33,6 @@
     { "kind": "folder", "path": "MiniStreamerTV", "target-membership": [ "MiniStreamerTV" ] },
     { "kind": "folder", "path": "MiniStreamerTVTests", "target-membership": [ "MiniStreamerTVTests" ] },
     { "kind": "folder", "path": "MiniStreamerTVUITests", "target-membership": [ "MiniStreamerTVUITests" ] },
-    {
-      "kind": "group",
-      "path": "Packages",
-      "children": [
-        { "path": "DesignSystem" },
-        { "path": "Domain" },
-      ],
-    },
     { "kind": "group", "name": "Frameworks" },
     {
       "kind": "group",
@@ -177,6 +184,14 @@
           "product-name": "DesignSystem",
           "build-phase": { "build-phase": "frameworks" },
         }, {
+          "product-name": "Features",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "Data",
+          "product-name": "Data",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "Domain",
           "product-name": "Domain",
           "build-phase": { "build-phase": "frameworks" },
         },
