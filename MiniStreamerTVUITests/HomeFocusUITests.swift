@@ -33,8 +33,6 @@ final class HomeFocusUITests: XCTestCase {
     let remote = XCUIRemote.shared
     assertFocused(app.buttons["home.featured.moreInfo"])
 
-    // Card IDs come from the bundled fixtures (Data package): Trending starts
-    // Dune: Part Two, The Last of Us, Oppenheimer; Popular Movies starts Inception.
     remote.press(.down)
     assertFocused(card("movie-693134", in: "trending", app: app))
     remote.press(.right)
@@ -51,34 +49,5 @@ final class HomeFocusUITests: XCTestCase {
     remote.press(.up)
 
     assertFocused(rememberedCard)
-  }
-
-  // MARK: - Helpers
-
-  @MainActor
-  private func launchApp() -> XCUIApplication {
-    let app = XCUIApplication()
-    app.launch()
-    XCTAssertTrue(app.buttons["home.featured.moreInfo"].waitForExistence(timeout: 10))
-    return app
-  }
-
-  @MainActor
-  private func card(_ id: String, in shelfID: String, app: XCUIApplication) -> XCUIElement {
-    app.descendants(matching: .any)["home.shelf.\(shelfID)"]
-      .buttons["home.card.\(id)"]
-  }
-
-  /// Focus moves with an animation, so wait for it instead of checking once.
-  @MainActor
-  private func assertFocused(
-    _ element: XCUIElement,
-    file: StaticString = #filePath,
-    line: UInt = #line
-  ) {
-    let focused = NSPredicate(format: "hasFocus == true")
-    let expectation = XCTNSPredicateExpectation(predicate: focused, object: element)
-    let result = XCTWaiter().wait(for: [expectation], timeout: 5)
-    XCTAssertEqual(result, .completed, "Expected \(element) to have focus", file: file, line: line)
   }
 }
