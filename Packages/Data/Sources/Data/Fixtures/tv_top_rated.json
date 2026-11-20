@@ -1,0 +1,218 @@
+{
+  "page": 1,
+  "results": [
+    {
+      "adult": false,
+      "backdrop_path": "/fixture-breaking-bad-backdrop.jpg",
+      "genre_ids": [
+        18,
+        80
+      ],
+      "id": 1396,
+      "origin_country": [
+        "US"
+      ],
+      "original_language": "en",
+      "original_name": "Breaking Bad",
+      "overview": "A chemistry teacher with a terminal diagnosis turns to making methamphetamine.",
+      "popularity": 80.5,
+      "poster_path": "/fixture-breaking-bad-poster.jpg",
+      "first_air_date": "2008-01-20",
+      "name": "Breaking Bad",
+      "vote_average": 8.9,
+      "vote_count": 1896
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/fixture-chernobyl-backdrop.jpg",
+      "genre_ids": [
+        18
+      ],
+      "id": 87108,
+      "origin_country": [
+        "US"
+      ],
+      "original_language": "en",
+      "original_name": "Chernobyl",
+      "overview": "A dramatization of the 1986 nuclear disaster and the people who sacrificed to contain it.",
+      "popularity": 129.1,
+      "poster_path": "/fixture-chernobyl-poster.jpg",
+      "first_air_date": "2019-05-06",
+      "name": "Chernobyl",
+      "vote_average": 8.7,
+      "vote_count": 12608
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/fixture-arcane-backdrop.jpg",
+      "genre_ids": [
+        16,
+        18,
+        10765,
+        10759
+      ],
+      "id": 94605,
+      "origin_country": [
+        "US"
+      ],
+      "original_language": "en",
+      "original_name": "Arcane",
+      "overview": "Two sisters end up on opposite sides of a conflict between a utopian city and its undercity.",
+      "popularity": 86.0,
+      "poster_path": "/fixture-arcane-poster.jpg",
+      "first_air_date": "2021-11-06",
+      "name": "Arcane",
+      "vote_average": 8.8,
+      "vote_count": 5105
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/fixture-game-of-thrones-backdrop.jpg",
+      "genre_ids": [
+        10765,
+        18,
+        10759
+      ],
+      "id": 1399,
+      "origin_country": [
+        "US"
+      ],
+      "original_language": "en",
+      "original_name": "Game of Thrones",
+      "overview": "Noble families wage war for control of the Iron Throne while an ancient threat returns.",
+      "popularity": 80.8,
+      "poster_path": "/fixture-game-of-thrones-poster.jpg",
+      "first_air_date": "2011-04-17",
+      "name": "Game of Thrones",
+      "vote_average": 8.5,
+      "vote_count": 1899
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/fixture-better-call-saul-backdrop.jpg",
+      "genre_ids": [
+        80,
+        18
+      ],
+      "id": 60059,
+      "origin_country": [
+        "US"
+      ],
+      "original_language": "en",
+      "original_name": "Better Call Saul",
+      "overview": "A small-time lawyer's slow transformation into a criminal-defense attorney.",
+      "popularity": 99.9,
+      "poster_path": "/fixture-better-call-saul-poster.jpg",
+      "first_air_date": "2015-02-08",
+      "name": "Better Call Saul",
+      "vote_average": 8.7,
+      "vote_count": 559
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/fixture-band-of-brothers-backdrop.jpg",
+      "genre_ids": [
+        10768,
+        18
+      ],
+      "id": 4613,
+      "origin_country": [
+        "US"
+      ],
+      "original_language": "en",
+      "original_name": "Band of Brothers",
+      "overview": "The story of Easy Company from paratrooper training through the end of World War II.",
+      "popularity": 104.9,
+      "poster_path": "/fixture-band-of-brothers-poster.jpg",
+      "first_air_date": "2001-09-09",
+      "name": "Band of Brothers",
+      "vote_average": 8.6,
+      "vote_count": 5113
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/fixture-the-wire-backdrop.jpg",
+      "genre_ids": [
+        80,
+        18
+      ],
+      "id": 1438,
+      "origin_country": [
+        "US"
+      ],
+      "original_language": "en",
+      "original_name": "The Wire",
+      "overview": "Baltimore's drug scene seen through the eyes of dealers and law enforcement.",
+      "popularity": 84.7,
+      "poster_path": "/fixture-the-wire-poster.jpg",
+      "first_air_date": "2002-06-02",
+      "name": "The Wire",
+      "vote_average": 8.6,
+      "vote_count": 1938
+    },
+    {
+      "adult": false,
+      "backdrop_path": null,
+      "genre_ids": [
+        99
+      ],
+      "id": 68595,
+      "origin_country": [
+        "US"
+      ],
+      "original_language": "en",
+      "original_name": "Planet Earth II",
+      "overview": "A look at the planet's wildlife and habitats filmed with the latest technology.",
+      "popularity": 61.6,
+      "poster_path": "/fixture-planet-earth-ii-poster.jpg",
+      "first_air_date": "2016-11-06",
+      "name": "Planet Earth II",
+      "vote_average": 8.9,
+      "vote_count": 9095
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/fixture-stranger-things-backdrop.jpg",
+      "genre_ids": [
+        18,
+        10765,
+        9648
+      ],
+      "id": 66732,
+      "origin_country": [
+        "US"
+      ],
+      "original_language": "en",
+      "original_name": "Stranger Things",
+      "overview": "Friends in a small town uncover supernatural forces and secret government experiments.",
+      "popularity": 73.5,
+      "poster_path": "/fixture-stranger-things-poster.jpg",
+      "first_air_date": "2016-07-15",
+      "name": "Stranger Things",
+      "vote_average": 8.6,
+      "vote_count": 7232
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/fixture-the-office-backdrop.jpg",
+      "genre_ids": [
+        35
+      ],
+      "id": 2316,
+      "origin_country": [
+        "US"
+      ],
+      "original_language": "en",
+      "original_name": "The Office",
+      "overview": "A mockumentary about the employees of a mid-sized paper company.",
+      "popularity": 73.4,
+      "poster_path": "/fixture-the-office-poster.jpg",
+      "first_air_date": "2005-03-24",
+      "name": "The Office",
+      "vote_average": 8.6,
+      "vote_count": 2816
+    }
+  ],
+  "total_pages": 110,
+  "total_results": 2200
+}

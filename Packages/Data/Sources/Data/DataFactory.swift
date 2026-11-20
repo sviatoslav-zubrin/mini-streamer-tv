@@ -1,0 +1,15 @@
+import Domain
+import Foundation
+
+/// The Data layer's public entry point. The app's composition root uses this to
+/// get repositories; DTOs, data sources and concrete types stay internal.
+public enum DataFactory {
+  /// Home repository backed by the bundled TMDB fixtures.
+  public static func fixtureHomeRepository() -> any HomeRepository {
+    DefaultHomeRepository(dataSource: FixtureCatalogDataSource())
+  }
+
+  public static func imageURLResolver() -> any ImageURLResolver {
+    TMDBImageURLResolver()
+  }
+}

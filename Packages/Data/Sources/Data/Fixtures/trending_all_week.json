@@ -1,0 +1,208 @@
+{
+  "page": 1,
+  "results": [
+    {
+      "adult": false,
+      "backdrop_path": "/fixture-dune--part-two-backdrop.jpg",
+      "genre_ids": [
+        878,
+        12
+      ],
+      "id": 693134,
+      "original_language": "en",
+      "original_title": "Dune: Part Two",
+      "overview": "Paul Atreides unites with the Fremen while seeking revenge against those who destroyed his family.",
+      "popularity": 71.9,
+      "poster_path": "/fixture-dune--part-two-poster.jpg",
+      "release_date": "2024-02-27",
+      "title": "Dune: Part Two",
+      "video": false,
+      "vote_average": 8.1,
+      "vote_count": 14134,
+      "media_type": "movie"
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/fixture-the-last-of-us-backdrop.jpg",
+      "genre_ids": [
+        18
+      ],
+      "id": 100088,
+      "origin_country": [
+        "US"
+      ],
+      "original_language": "en",
+      "original_name": "The Last of Us",
+      "overview": "A hardened survivor escorts a teenage girl across a post-pandemic America.",
+      "popularity": 138.8,
+      "poster_path": "/fixture-the-last-of-us-poster.jpg",
+      "first_air_date": "2023-01-15",
+      "name": "The Last of Us",
+      "vote_average": 8.6,
+      "vote_count": 10588,
+      "media_type": "tv"
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/fixture-oppenheimer-backdrop.jpg",
+      "genre_ids": [
+        18,
+        36
+      ],
+      "id": 872585,
+      "original_language": "en",
+      "original_title": "Oppenheimer",
+      "overview": "The story of the physicist who led the project to build the first atomic bomb.",
+      "popularity": 71.0,
+      "poster_path": "/fixture-oppenheimer-poster.jpg",
+      "release_date": "2023-07-19",
+      "title": "Oppenheimer",
+      "video": false,
+      "vote_average": 8.1,
+      "vote_count": 13585,
+      "media_type": "movie"
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/fixture-severance-backdrop.jpg",
+      "genre_ids": [
+        18,
+        9648,
+        10765
+      ],
+      "id": 95396,
+      "origin_country": [
+        "US"
+      ],
+      "original_language": "en",
+      "original_name": "Severance",
+      "overview": "Office workers have their memories surgically divided between work and personal lives.",
+      "popularity": 66.0,
+      "poster_path": "/fixture-severance-poster.jpg",
+      "first_air_date": "2022-02-17",
+      "name": "Severance",
+      "vote_average": 8.4,
+      "vote_count": 5896,
+      "media_type": "tv"
+    },
+    {
+      "adult": false,
+      "gender": 2,
+      "id": 1190668,
+      "known_for_department": "Acting",
+      "media_type": "person",
+      "name": "Timothée Chalamet",
+      "original_name": "Timothée Chalamet",
+      "popularity": 88.2,
+      "profile_path": "/fixture-timothee-chalamet-profile.jpg"
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/fixture-shōgun-backdrop.jpg",
+      "genre_ids": [
+        18,
+        10768
+      ],
+      "id": 126308,
+      "origin_country": [
+        "US"
+      ],
+      "original_language": "en",
+      "original_name": "Shōgun",
+      "overview": "An English navigator shipwrecked in feudal Japan is drawn into a power struggle among warlords.",
+      "popularity": 85.1,
+      "poster_path": "/fixture-shōgun-poster.jpg",
+      "first_air_date": "2024-02-27",
+      "name": "Shōgun",
+      "vote_average": 8.6,
+      "vote_count": 6808,
+      "media_type": "tv"
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/fixture-barbie-backdrop.jpg",
+      "genre_ids": [
+        35,
+        12
+      ],
+      "id": 346698,
+      "original_language": "en",
+      "original_title": "Barbie",
+      "overview": "Barbie leaves her perfect world for the real one and starts to question everything.",
+      "popularity": 123.9,
+      "poster_path": "/fixture-barbie-poster.jpg",
+      "release_date": "2023-07-19",
+      "title": "Barbie",
+      "video": false,
+      "vote_average": 7.0,
+      "vote_count": 7698,
+      "media_type": "movie"
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/fixture-fallout-backdrop.jpg",
+      "genre_ids": [
+        10759,
+        10765
+      ],
+      "id": 106379,
+      "origin_country": [
+        "US"
+      ],
+      "original_language": "en",
+      "original_name": "Fallout",
+      "overview": "Two centuries after nuclear war, a vault dweller ventures out into the wasteland.",
+      "popularity": 74.2,
+      "poster_path": "/fixture-fallout-poster.jpg",
+      "first_air_date": "2024-04-10",
+      "name": "Fallout",
+      "vote_average": 8.2,
+      "vote_count": 1879,
+      "media_type": "tv"
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/fixture-top-gun--maverick-backdrop.jpg",
+      "genre_ids": [
+        28,
+        18
+      ],
+      "id": 361743,
+      "original_language": "en",
+      "original_title": "Top Gun: Maverick",
+      "overview": "A veteran naval aviator trains a new generation of pilots for a dangerous mission.",
+      "popularity": 132.9,
+      "poster_path": "/fixture-top-gun--maverick-poster.jpg",
+      "release_date": "2022-05-21",
+      "title": "Top Gun: Maverick",
+      "video": false,
+      "vote_average": 8.2,
+      "vote_count": 2743,
+      "media_type": "movie"
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/fixture-the-bear-backdrop.jpg",
+      "genre_ids": [
+        18,
+        35
+      ],
+      "id": 136315,
+      "origin_country": [
+        "US"
+      ],
+      "original_language": "en",
+      "original_name": "The Bear",
+      "overview": "A fine-dining chef returns home to run his family's chaotic sandwich shop.",
+      "popularity": 94.8,
+      "poster_path": "/fixture-the-bear-poster.jpg",
+      "first_air_date": "2022-06-23",
+      "name": "The Bear",
+      "vote_average": 8.2,
+      "vote_count": 1815,
+      "media_type": "tv"
+    }
+  ],
+  "total_pages": 1000,
+  "total_results": 20000
+}

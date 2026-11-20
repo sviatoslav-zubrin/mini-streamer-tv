@@ -1,0 +1,11 @@
+import Foundation
+
+/// Raw TMDB catalog responses. Repositories depend on this seam so the fixture
+/// source can be swapped for a live TMDB client without touching them.
+protocol CatalogDataSource: Sendable {
+  func trending() async throws -> PagedResponseDTO<TrendingItemDTO>
+  func popularMovies() async throws -> PagedResponseDTO<MovieDTO>
+  func topRatedTVShows() async throws -> PagedResponseDTO<TVShowDTO>
+  func discoverMovies(genreID: Int) async throws -> PagedResponseDTO<MovieDTO>
+  func movieGenres() async throws -> GenreListDTO
+}
