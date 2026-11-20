@@ -8,18 +8,30 @@ import SwiftUI
 /// - remembers the last focused card and returns focus to it when focus comes
 ///   back into the row. `UICollectionView` does this automatically
 ///   (`remembersLastFocusedIndexPath`); SwiftUI stacks don't, so without this
-///   focus would jump to whichever card is geometrically closest.
+///   focus would jump to whichever card is geometrically closest;
+/// - moves focus to a specific card on request (`focusRequest`), e.g. to restore
+///   focus after returning from another screen.
 public struct CarouselRow<Item: Identifiable, Card: View>: View {
   private let title: String
   private let items: [Item]
   private let card: (Item) -> Card
+  @Binding private var focusRequest: Item.ID?
 
   @FocusState private var focusedID: Item.ID?
   @State private var lastFocusedID: Item.ID?
 
-  public init(title: String, items: [Item], @ViewBuilder card: @escaping (Item) -> Card) {
+  /// - Parameter focusRequest: Set it to an item's ID to focus that card (tvOS).
+  ///   The row clears it back to `nil` once applied, so a request is used once
+  ///   and isn't re-applied when a lazily loaded row scrolls back into view.
+  public init(
+    title: String,
+    items: [Item],
+    focusRequest: Binding<Item.ID?> = .constant(nil),
+    @ViewBuilder card: @escaping (Item) -> Card
+  ) {
     self.title = title
     self.items = items
+    self._focusRequest = focusRequest
     self.card = card
   }
 
@@ -53,6 +65,13 @@ public struct CarouselRow<Item: Identifiable, Card: View>: View {
       .defaultFocus($focusedID, lastFocusedID ?? items.first?.id, priority: .userInitiated)
       .onChange(of: focusedID) { _, newID in
         if let newID { lastFocusedID = newID }
+      }
+      // `initial: true` also handles a request that's already set when the row appears.
+      .onChange(of: focusRequest, initial: true) { _, requestedID in
+        guard let requestedID, items.contains(where: { $0.id == requestedID }) else { return }
+        lastFocusedID = requestedID
+        focusedID = requestedID
+        focusRequest = nil
       }
       #endif
     }

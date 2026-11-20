@@ -21,6 +21,17 @@ public enum Layout {
   /// How much a focused card grows. Large enough to read from the couch, small
   /// enough not to overlap the neighbouring cards at `cardSpacing`.
   public static let focusScale: CGFloat = 1.1
+
+  public static let castProfileSize: CGFloat = 180
+  /// Room for two lines of name/character under a cast photo.
+  public static let castCaptionWidth: CGFloat = 220
+
+  /// Detail header: tall enough that backdrop, text and buttons fill the first screen,
+  /// leaving the cast row title peeking in as a hint to scroll down.
+  public static let detailHeaderMinHeight: CGFloat = 820
+  public static let detailTextMaxWidth: CGFloat = 1100
+  public static let detailButtonSpacing: CGFloat = 24
+  public static let detailSectionSpacing: CGFloat = 40
   #else
   public static let screenHorizontalInset: CGFloat = 20
   public static let screenVerticalInset: CGFloat = 16
@@ -33,6 +44,14 @@ public enum Layout {
   public static let bannerTextMaxWidth: CGFloat = 600
 
   public static let focusScale: CGFloat = 1.0
+
+  public static let castProfileSize: CGFloat = 80
+  public static let castCaptionWidth: CGFloat = 100
+
+  public static let detailHeaderMinHeight: CGFloat = 420
+  public static let detailTextMaxWidth: CGFloat = 600
+  public static let detailButtonSpacing: CGFloat = 12
+  public static let detailSectionSpacing: CGFloat = 20
   #endif
 
   public static let cardCornerRadius: CGFloat = 12
