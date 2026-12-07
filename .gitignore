@@ -22,3 +22,6 @@ build/
 
 # macOS
 .DS_Store
+
+# Secrets (TMDB token) — never commit
+Secrets.xcconfig

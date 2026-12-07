@@ -24,7 +24,6 @@ struct MiniStreamerTVApp: App {
   var body: some Scene {
     WindowGroup {
       LaunchView(dependencies: dependencies)
-        .environment(\.imageURLResolver, dependencies.imageURLResolver)
         .environment(\.imageLoader, imageLoader)
         .preferredColorScheme(.dark)
     }

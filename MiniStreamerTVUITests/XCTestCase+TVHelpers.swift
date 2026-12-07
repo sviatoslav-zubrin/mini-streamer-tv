@@ -16,6 +16,9 @@ extension XCTestCase {
     // Matches `AppDependencies.inMemoryStoreArgument`: each test starts clean and
     // nothing a test saves leaks into the next run.
     app.launchArguments.append("-uiTestsInMemoryStore")
+    // Matches `AppDependencies.useFixturesArgument`: tests assert on fixture
+    // titles and IDs, so they must never hit live TMDB even if a token is set.
+    app.launchArguments.append("-useFixtures")
     app.launch()
     XCTAssertTrue(app.buttons["home.featured.moreInfo"].waitForExistence(timeout: 10))
     return app

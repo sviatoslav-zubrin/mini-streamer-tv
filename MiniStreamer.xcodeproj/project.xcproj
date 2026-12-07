@@ -36,6 +36,16 @@
     { "kind": "folder", "path": "MiniStreamerTV", "target-membership": [ "MiniStreamerTV" ] },
     { "kind": "folder", "path": "MiniStreamerTVTests", "target-membership": [ "MiniStreamerTVTests" ] },
     { "kind": "folder", "path": "MiniStreamerTVUITests", "target-membership": [ "MiniStreamerTVUITests" ] },
+    {
+      "kind": "group",
+      "path": "Config",
+      "children": [
+        { "path": "App.xcconfig" },
+        { "path": "MiniStreamerTV-Info.plist" },
+        { "path": "Secrets.example.xcconfig" },
+        { "path": "Secrets.xcconfig" },
+      ],
+    },
     { "kind": "group", "name": "Frameworks" },
     {
       "kind": "group",
@@ -177,6 +187,10 @@
       "id": "F9E7F51330B0BFD6004A6D97",
       "product": "Products/MiniStreamerTV.app",
       "product-type": "application",
+      "specialized-configurations": [
+        { "name": "Debug", "file": "Config/App.xcconfig" },
+        { "name": "Release", "file": "Config/App.xcconfig" },
+      ],
       "build-phases": [
         "compile-sources",
         "frameworks",
@@ -210,6 +224,7 @@
         "DEVELOPMENT_TEAM": "972U4NXUHR",
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "Config/MiniStreamerTV-Info.plist",
         "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",
         "INFOPLIST_KEY_UIUserInterfaceStyle": "Automatic",
         "LD_RUNPATH_SEARCH_PATHS": [

@@ -9,23 +9,74 @@ struct AppDependencies {
   /// Launch argument UI tests pass to start every run with an empty, in-memory
   /// library instead of whatever a previous run left on disk.
   static let inMemoryStoreArgument = "-uiTestsInMemoryStore"
+  /// Launch argument forcing the bundled fixtures even when a token is
+  /// configured, so UI tests don't depend on the network, the token or live data.
+  static let useFixturesArgument = "-useFixtures"
 
+  /// Where catalog data (Home, Detail, Search) comes from.
+  enum CatalogSource {
+    case fixtures
+    /// Live TMDB with the v4 read access token. Never log the token.
+    case tmdb(accessToken: String)
+  }
+
+  let catalogSource: CatalogSource
   let homeRepository: any HomeRepository
   let detailRepository: any MediaDetailRepository
   let searchRepository: any SearchRepository
   let playbackSourceProvider: any PlaybackSourceProvider
-  let imageURLResolver: any ImageURLResolver
   let library: LocalLibrary
 
-  static func live(arguments: [String] = ProcessInfo.processInfo.arguments) -> AppDependencies {
-    AppDependencies(
-      homeRepository: DataFactory.fixtureHomeRepository(),
-      detailRepository: DataFactory.fixtureMediaDetailRepository(),
-      searchRepository: DataFactory.fixtureSearchRepository(),
+  static func live(
+    arguments: [String] = ProcessInfo.processInfo.arguments,
+    infoDictionary: [String: Any] = Bundle.main.infoDictionary ?? [:]
+  ) -> AppDependencies {
+    let source = catalogSource(arguments: arguments, infoDictionary: infoDictionary)
+    let catalog: DataFactory.Catalog
+    switch source {
+    case .fixtures:
+      catalog = DataFactory.fixtureCatalog()
+    case .tmdb(let token):
+      catalog = DataFactory.tmdbCatalog(accessToken: token) ?? DataFactory.fixtureCatalog()
+    }
+    return AppDependencies(
+      catalogSource: source,
+      homeRepository: catalog.home,
+      detailRepository: catalog.detail,
+      searchRepository: catalog.search,
       playbackSourceProvider: DataFactory.playbackSourceProvider(),
-      imageURLResolver: DataFactory.imageURLResolver(),
       library: makeLibrary(inMemory: arguments.contains(inMemoryStoreArgument))
     )
+  }
+
+  /// Image URLs for the chosen source: live TMDB configuration (one request at
+  /// launch, falling back to defaults on failure) or the defaults for fixtures.
+  func makeImageURLResolver() async -> any ImageURLResolver {
+    switch catalogSource {
+    case .fixtures:
+      DataFactory.imageURLResolver()
+    case .tmdb(let token):
+      await DataFactory.tmdbImageURLResolver(accessToken: token)
+    }
+  }
+
+  /// Live TMDB when a token is configured (Info.plist `TMDBAccessToken`, filled
+  /// from Secrets.xcconfig at build time) and fixtures weren't requested.
+  static func catalogSource(arguments: [String], infoDictionary: [String: Any]) -> CatalogSource {
+    let logger = Logger(subsystem: "MiniStreamer", category: "Catalog")
+    if arguments.contains(useFixturesArgument) {
+      logger.info("Catalog: bundled fixtures (requested by launch argument)")
+      return .fixtures
+    }
+    let token = (infoDictionary["TMDBAccessToken"] as? String)?
+      .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+    // An unresolved "$(…)" means the xcconfig isn't wired up as the base configuration.
+    guard !token.isEmpty, !token.hasPrefix("$(") else {
+      logger.info("Catalog: bundled fixtures (no TMDB token configured)")
+      return .fixtures
+    }
+    logger.info("Catalog: live TMDB")
+    return .tmdb(accessToken: token)
   }
 
   /// tvOS has no guaranteed persistent local storage: apps can reliably write

@@ -1,22 +1,36 @@
 import Data
 import Domain
+import Features
 import SwiftUI
 import os
 
-/// Resolves the current profile before showing the app. Until a profile picker
-/// exists this is the single default profile, created on first launch.
+/// Prepares what the app needs before showing it: the current profile (until a
+/// profile picker exists, the single default profile created on first launch)
+/// and the image URL configuration (live TMDB needs one request for it).
 struct LaunchView: View {
+  private struct Session {
+    let profileID: UUID
+    let imageURLResolver: any ImageURLResolver
+  }
+
   let dependencies: AppDependencies
 
-  @State private var profileID: UUID?
+  @State private var session: Session?
 
   var body: some View {
-    if let profileID {
-      RootView(dependencies: dependencies, profileID: profileID)
+    if let session {
+      RootView(dependencies: dependencies, profileID: session.profileID)
+        .environment(\.imageURLResolver, session.imageURLResolver)
     } else {
       ProgressView()
-        .task { profileID = await loadProfileID() }
+        .task { session = await prepareSession() }
     }
+  }
+
+  private func prepareSession() async -> Session {
+    async let profileID = loadProfileID()
+    async let resolver = dependencies.makeImageURLResolver()
+    return await Session(profileID: profileID, imageURLResolver: resolver)
   }
 
   private func loadProfileID() async -> UUID {
