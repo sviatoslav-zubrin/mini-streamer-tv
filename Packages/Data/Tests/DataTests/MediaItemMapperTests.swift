@@ -56,6 +56,16 @@ struct MediaItemMapperTests {
     #expect(item.genreIDs.isEmpty)
   }
 
+  @Test func zeroVoteAverageMeansNoRating() throws {
+    let movie = try decode(MovieDTO.self, #"{"id": 1, "title": "Unreleased", "vote_average": 0}"#)
+    let show = try decode(TVShowDTO.self, #"{"id": 2, "name": "New Show", "vote_average": 0.0}"#)
+    let detail = try decode(MovieDetailDTO.self, #"{"id": 3, "title": "Upcoming", "vote_average": 0}"#)
+
+    #expect(movie.toDomain().rating == nil)
+    #expect(show.toDomain().rating == nil)
+    #expect(detail.toDomain().item.rating == nil)
+  }
+
   @Test func trendingDecodesByMediaTypeAndSkipsPeople() throws {
     let page = try decode(PagedResponseDTO<TrendingItemDTO>.self, """
       {"page": 1, "total_pages": 1, "total_results": 3, "results": [

@@ -10,7 +10,7 @@ extension MovieDetailDTO {
       poster: ImageAsset(tmdbPath: posterPath, kind: .poster),
       backdrop: ImageAsset(tmdbPath: backdropPath, kind: .backdrop),
       releaseYear: MovieDTO.year(from: releaseDate),
-      rating: voteAverage,
+      rating: MovieDTO.rating(from: voteAverage),
       genreIDs: genres?.map(\.id) ?? []
     )
     return MediaDetail(
@@ -33,7 +33,7 @@ extension TVShowDetailDTO {
       poster: ImageAsset(tmdbPath: posterPath, kind: .poster),
       backdrop: ImageAsset(tmdbPath: backdropPath, kind: .backdrop),
       releaseYear: MovieDTO.year(from: firstAirDate),
-      rating: voteAverage,
+      rating: MovieDTO.rating(from: voteAverage),
       genreIDs: genres?.map(\.id) ?? []
     )
     return MediaDetail(

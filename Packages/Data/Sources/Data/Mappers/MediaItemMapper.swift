@@ -10,9 +10,16 @@ extension MovieDTO {
       poster: ImageAsset(tmdbPath: posterPath, kind: .poster),
       backdrop: ImageAsset(tmdbPath: backdropPath, kind: .backdrop),
       releaseYear: Self.year(from: releaseDate),
-      rating: voteAverage,
+      rating: MovieDTO.rating(from: voteAverage),
       genreIDs: genreIds ?? []
     )
+  }
+
+  /// TMDB reports `0` for titles nobody has rated yet (e.g. unreleased ones);
+  /// that's "no rating", not a rating of zero.
+  static func rating(from voteAverage: Double?) -> Double? {
+    guard let voteAverage, voteAverage > 0 else { return nil }
+    return voteAverage
   }
 
   /// Year from TMDB's `"YYYY-MM-DD"` date string; `nil` for missing or empty dates.
@@ -31,7 +38,7 @@ extension TVShowDTO {
       poster: ImageAsset(tmdbPath: posterPath, kind: .poster),
       backdrop: ImageAsset(tmdbPath: backdropPath, kind: .backdrop),
       releaseYear: MovieDTO.year(from: firstAirDate),
-      rating: voteAverage,
+      rating: MovieDTO.rating(from: voteAverage),
       genreIDs: genreIds ?? []
     )
   }
