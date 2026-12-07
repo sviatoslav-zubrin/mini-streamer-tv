@@ -10,14 +10,15 @@ let package = Package(
   ],
   dependencies: [
     .package(path: "../Domain"),
+    .package(path: "../Networking"),
     .package(path: "../Persistence"),
   ],
   targets: [
     .target(
       name: "Data",
-      dependencies: ["Domain", "Persistence"],
+      dependencies: ["Domain", "Networking", "Persistence"],
       resources: [.process("Fixtures")]
     ),
-    .testTarget(name: "DataTests", dependencies: ["Data"]),
+    .testTarget(name: "DataTests", dependencies: ["Data", "Networking"]),
   ]
 )

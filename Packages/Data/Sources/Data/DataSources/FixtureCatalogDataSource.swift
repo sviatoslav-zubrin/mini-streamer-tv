@@ -10,9 +10,12 @@ struct FixtureCatalogDataSource: CatalogDataSource {
   /// Fixtures exist for these genres only.
   private static let discoverFixtures = [28: "discover_movie_action"]
 
+  /// The Data target's resource bundle holding `Fixtures/`.
+  static let fixturesBundle = Bundle.module
+
   private let bundle: Bundle
 
-  init(bundle: Bundle = .module) {
+  init(bundle: Bundle = fixturesBundle) {
     self.bundle = bundle
   }
 
