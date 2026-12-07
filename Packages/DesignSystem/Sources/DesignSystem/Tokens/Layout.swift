@@ -55,6 +55,8 @@ public enum Layout {
   #endif
 
   public static let cardCornerRadius: CGFloat = 12
+  /// Height of third-party logos in attributions (e.g. TMDB on About).
+  public static let attributionLogoHeight: CGFloat = 60
   public static let progressBarHeight: CGFloat = 6
 
   /// Vertical room inside a carousel so a scaled-up card and its shadow aren't cut off.

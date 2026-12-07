@@ -4,7 +4,7 @@ import Features
 import SwiftUI
 import os
 
-/// Navigation shell for tvOS: a top tab bar (Home, Search), each tab with its own
+/// Navigation shell for tvOS: a top tab bar (Home, Search, About), each content tab with its own
 /// navigation stack pushing Detail, and the player presented full screen over everything.
 ///
 /// Navigation lives in the app target, not in Features: screens only report
@@ -20,6 +20,7 @@ struct RootView: View {
   private enum Tab: Hashable {
     case home
     case search
+    case about
   }
 
   /// One presentation of the player; a new identity each time so playing the
@@ -79,6 +80,11 @@ struct RootView: View {
       }
       .tabItem { Label("Search", systemImage: "magnifyingglass") }
       .tag(Tab.search)
+
+      // Also where TMDB's required attribution lives.
+      AboutView(info: .make(catalogSource: dependencies.catalogSource))
+        .tabItem { Label("About", systemImage: "info.circle") }
+        .tag(Tab.about)
     }
     .environment(\.libraryRevision, libraryRevision)
     .fullScreenCover(item: $playback, onDismiss: playerDidClose) { session in
