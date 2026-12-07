@@ -6,6 +6,9 @@ import SwiftUI
 /// from `FocusableCard` and only shows on tvOS.
 struct MediaCard: View {
   let item: MediaItem
+  /// Screen-specific prefix for the accessibility identifier, e.g. "home.card"
+  /// → "home.card.movie-27205". Used by UI tests.
+  var identifierPrefix = "home.card"
   let action: () -> Void
 
   @Environment(\.imageURLResolver) private var resolver
@@ -18,7 +21,7 @@ struct MediaCard: View {
       }
     }
     .accessibilityLabel(item.title)
-    .accessibilityIdentifier("home.card.\(item.id.kind.rawValue)-\(item.id.value)")
+    .accessibilityIdentifier("\(identifierPrefix).\(item.id.kind.rawValue)-\(item.id.value)")
   }
 
   private var posterURL: URL? {

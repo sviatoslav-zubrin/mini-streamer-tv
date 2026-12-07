@@ -16,6 +16,7 @@ import os
 struct MiniStreamerTVApp: App {
   // Composition root: the only place that knows concrete implementations.
   @State private var homeViewModel = HomeViewModel(repository: DataFactory.fixtureHomeRepository())
+  @State private var searchViewModel = SearchViewModel(repository: DataFactory.fixtureSearchRepository())
   private let detailRepository = DataFactory.fixtureMediaDetailRepository()
   private let playbackSourceProvider = DataFactory.playbackSourceProvider()
   private let imageURLResolver = DataFactory.imageURLResolver()
@@ -29,6 +30,7 @@ struct MiniStreamerTVApp: App {
     WindowGroup {
       RootView(
         homeViewModel: homeViewModel,
+        searchViewModel: searchViewModel,
         detailRepository: detailRepository,
         playbackSourceProvider: playbackSourceProvider
       )

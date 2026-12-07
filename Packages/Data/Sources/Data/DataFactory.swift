@@ -15,6 +15,11 @@ public enum DataFactory {
     DefaultMediaDetailRepository(dataSource: FixtureCatalogDataSource())
   }
 
+  /// Search over the bundled TMDB fixtures (title matching, see `FixtureCatalogDataSource`).
+  public static func fixtureSearchRepository() -> any SearchRepository {
+    DefaultSearchRepository(dataSource: FixtureCatalogDataSource())
+  }
+
   /// Maps every title to Apple's public HLS sample stream.
   public static func playbackSourceProvider() -> any PlaybackSourceProvider {
     SampleStreamPlaybackSourceProvider()

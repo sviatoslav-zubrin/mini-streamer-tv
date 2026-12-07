@@ -104,4 +104,8 @@ struct StubCatalogDataSource: CatalogDataSource {
     if case .failure(let error) = result { throw error.underlying }
     throw FixtureError.noFixture("tv \(id)")
   }
+
+  func search(query: String, page: Int) async throws -> PagedResponseDTO<TrendingItemDTO> {
+    try self.page()
+  }
 }
