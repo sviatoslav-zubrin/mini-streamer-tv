@@ -23,6 +23,9 @@
     }, {
       "kind": "local",
       "path": "Packages/Features",
+    }, {
+      "kind": "local",
+      "path": "Packages/Persistence",
     },
   ],
   "files": [
@@ -185,6 +188,9 @@
           "build-phase": { "build-phase": "frameworks" },
         }, {
           "product-name": "Features",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "Persistence",
           "build-phase": { "build-phase": "frameworks" },
         }, {
           "package": "Data",

@@ -10,6 +10,9 @@ public enum Palette {
   public static let focusBorder = Color.white.opacity(0.9)
   public static let focusShadow = Color.black.opacity(0.6)
 
+  public static let progressTrack = Color.white.opacity(0.3)
+  public static let progressFill = Color.white
+
   public static let placeholder = LinearGradient(
     colors: [Color(white: 0.22), Color(white: 0.12)],
     startPoint: .top,

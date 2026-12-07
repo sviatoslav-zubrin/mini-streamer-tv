@@ -1,3 +1,4 @@
+import Data
 import Domain
 import Features
 import SwiftUI
@@ -25,20 +26,39 @@ struct RootView: View {
   /// same title twice still presents a fresh player.
   private struct PlaybackSession: Identifiable {
     let id = UUID()
+    let item: MediaItem
     let source: PlaybackSource
   }
 
-  let homeViewModel: HomeViewModel
-  let searchViewModel: SearchViewModel
-  let detailRepository: any MediaDetailRepository
-  let playbackSourceProvider: any PlaybackSourceProvider
+  private let dependencies: AppDependencies
+  private let profileID: UUID
 
+  @State private var homeViewModel: HomeViewModel
+  @State private var searchViewModel: SearchViewModel
   @State private var selectedTab: Tab = .home
   @State private var homePath: [MediaItem] = []
   @State private var searchPath: [MediaItem] = []
   @State private var playback: PlaybackSession?
+  /// Latest progress write, so closing the player can wait for it before
+  /// telling screens to refresh.
+  @State private var pendingProgressSave: Task<Void, Never>?
+  @State private var libraryRevision = 0
 
   private let logger = Logger(subsystem: "MiniStreamer", category: "Playback")
+
+  init(dependencies: AppDependencies, profileID: UUID) {
+    self.dependencies = dependencies
+    self.profileID = profileID
+    _homeViewModel = State(
+      initialValue: HomeViewModel(
+        repository: dependencies.homeRepository,
+        myList: dependencies.library.myList,
+        watchProgress: dependencies.library.watchProgress,
+        profileID: profileID
+      )
+    )
+    _searchViewModel = State(initialValue: SearchViewModel(repository: dependencies.searchRepository))
+  }
 
   var body: some View {
     TabView(selection: $selectedTab) {
@@ -60,32 +80,71 @@ struct RootView: View {
       .tabItem { Label("Search", systemImage: "magnifyingglass") }
       .tag(Tab.search)
     }
-    .fullScreenCover(item: $playback) { session in
-      PlayerView(source: session.source)
-        .ignoresSafeArea()
+    .environment(\.libraryRevision, libraryRevision)
+    .fullScreenCover(item: $playback, onDismiss: playerDidClose) { session in
+      PlayerView(source: session.source) { position, duration in
+        saveProgress(for: session.item, position: position, duration: duration)
+      }
+      .ignoresSafeArea()
     }
   }
 
   private func detail(for item: MediaItem) -> some View {
     DetailView(
-      viewModel: DetailViewModel(item: item, repository: detailRepository),
-      onPlay: { play(item) }
+      viewModel: DetailViewModel(
+        item: item,
+        repository: dependencies.detailRepository,
+        myList: dependencies.library.myList,
+        watchProgress: dependencies.library.watchProgress,
+        profileID: profileID
+      ),
+      onPlay: { startPosition in play(item, from: startPosition) }
     )
   }
 
-  private func play(_ item: MediaItem) {
+  private func play(_ item: MediaItem, from startPosition: TimeInterval) {
     Task {
       do {
-        // Resuming from saved progress comes with watch progress (roadmap step 5b).
-        let source = try await playbackSourceProvider.playbackSource(
+        let source = try await dependencies.playbackSourceProvider.playbackSource(
           for: item.id,
           title: item.title,
-          startPosition: 0
+          startPosition: startPosition
         )
-        playback = PlaybackSession(source: source)
+        playback = PlaybackSession(item: item, source: source)
       } catch {
         logger.error("Couldn't start playback: \(String(describing: error), privacy: .public)")
       }
+    }
+  }
+
+  private func saveProgress(for item: MediaItem, position: TimeInterval, duration: TimeInterval) {
+    let progress = WatchProgress(
+      mediaID: item.id,
+      profileID: profileID,
+      position: position,
+      duration: duration,
+      updatedAt: .now
+    )
+    let previous = pendingProgressSave
+    let repository = dependencies.library.watchProgress
+    // Chain writes so they land in order even if one is slow.
+    pendingProgressSave = Task {
+      await previous?.value
+      do {
+        try await repository.save(progress, item: item)
+      } catch {
+        logger.error("Couldn't save progress: \(String(describing: error), privacy: .public)")
+      }
+    }
+  }
+
+  /// After the player closes: wait for the last progress write, then let Detail
+  /// and Home refresh (Resume button, Continue Watching).
+  private func playerDidClose() {
+    let pending = pendingProgressSave
+    Task {
+      await pending?.value
+      libraryRevision += 1
     }
   }
 }

@@ -25,6 +25,7 @@ public struct HomeView: View {
   private let viewModel: HomeViewModel
   private let onSelect: (MediaItem) -> Void
 
+  @Environment(\.libraryRevision) private var libraryRevision
   @FocusState private var isBannerFocused: Bool
   @State private var selectionSource: SelectionSource?
   /// One-shot focus requests per shelf; each `CarouselRow` clears its entry once applied.
@@ -43,7 +44,13 @@ public struct HomeView: View {
       .frame(maxWidth: .infinity, maxHeight: .infinity)
       .background(Palette.background)
       .task { await viewModel.load() }
+      // Runs on every appearance (e.g. back from Detail) and when the app reports
+      // a library change, so Continue Watching / My List stay current.
+      .task(id: libraryRevision) { await viewModel.refreshPersonalRows() }
   }
+
+  private static let continueWatchingRowID = "continue-watching"
+  private static let myListRowID = "my-list"
 
   @ViewBuilder
   private var content: some View {
@@ -70,6 +77,36 @@ public struct HomeView: View {
           .accessibilityIdentifier("home.featured.moreInfo")
         }
         .focusSection()
+
+        // Personal rows sit right under the banner, like the Apple TV app's Up Next.
+        // Hidden when empty, so a fresh profile sees the plain catalog.
+        if !viewModel.continueWatching.isEmpty {
+          CarouselRow(
+            title: "Continue Watching",
+            items: viewModel.continueWatching,
+            focusRequest: focusRequest(for: Self.continueWatchingRowID)
+          ) { entry in
+            MediaCard(item: entry.item, progress: entry.progress.fraction) {
+              select(entry.item, from: .shelf(Self.continueWatchingRowID))
+            }
+          }
+          .accessibilityElement(children: .contain)
+          .accessibilityIdentifier("home.shelf.\(Self.continueWatchingRowID)")
+        }
+
+        if !viewModel.myList.isEmpty {
+          CarouselRow(
+            title: "My List",
+            items: viewModel.myList,
+            focusRequest: focusRequest(for: Self.myListRowID)
+          ) { item in
+            MediaCard(item: item) {
+              select(item, from: .shelf(Self.myListRowID))
+            }
+          }
+          .accessibilityElement(children: .contain)
+          .accessibilityIdentifier("home.shelf.\(Self.myListRowID)")
+        }
 
         ForEach(feed.shelves) { shelf in
           CarouselRow(title: shelf.title, items: shelf.items, focusRequest: focusRequest(for: shelf.id)) { item in
@@ -163,6 +200,25 @@ private struct HomeErrorView: View {
 }
 
 #Preview {
-  HomeView(viewModel: HomeViewModel(repository: PreviewHomeRepository()), onSelect: { _ in })
+  let shows = HomeFeed.sample.shelves[2].items
+  let profileID = UUID()
+  let library = PreviewLibrary(
+    list: Array(shows.prefix(3)),
+    progress: [
+      ContinueWatchingEntry(
+        item: shows[3],
+        progress: WatchProgress(mediaID: shows[3].id, profileID: profileID, position: 1200, duration: 3000, updatedAt: .now)
+      )
+    ]
+  )
+  HomeView(
+    viewModel: HomeViewModel(
+      repository: PreviewHomeRepository(),
+      myList: library,
+      watchProgress: library,
+      profileID: profileID
+    ),
+    onSelect: { _ in }
+  )
 }
 #endif

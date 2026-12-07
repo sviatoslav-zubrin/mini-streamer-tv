@@ -1,0 +1,54 @@
+import Data
+import Domain
+import Foundation
+import os
+
+/// Everything the screens need, built once at launch: the composition root's
+/// concrete choices in one place.
+struct AppDependencies {
+  /// Launch argument UI tests pass to start every run with an empty, in-memory
+  /// library instead of whatever a previous run left on disk.
+  static let inMemoryStoreArgument = "-uiTestsInMemoryStore"
+
+  let homeRepository: any HomeRepository
+  let detailRepository: any MediaDetailRepository
+  let searchRepository: any SearchRepository
+  let playbackSourceProvider: any PlaybackSourceProvider
+  let imageURLResolver: any ImageURLResolver
+  let library: LocalLibrary
+
+  static func live(arguments: [String] = ProcessInfo.processInfo.arguments) -> AppDependencies {
+    AppDependencies(
+      homeRepository: DataFactory.fixtureHomeRepository(),
+      detailRepository: DataFactory.fixtureMediaDetailRepository(),
+      searchRepository: DataFactory.fixtureSearchRepository(),
+      playbackSourceProvider: DataFactory.playbackSourceProvider(),
+      imageURLResolver: DataFactory.imageURLResolver(),
+      library: makeLibrary(inMemory: arguments.contains(inMemoryStoreArgument))
+    )
+  }
+
+  /// tvOS has no guaranteed persistent local storage: apps can reliably write
+  /// only to Caches, which the system may purge when space runs low. So the
+  /// store lives in Caches and is treated as best effort (see `LocalStore`).
+  /// If it can't be opened, fall back to memory so the app still works.
+  private static func makeLibrary(inMemory: Bool) -> LocalLibrary {
+    let logger = Logger(subsystem: "MiniStreamer", category: "Persistence")
+    if !inMemory {
+      do {
+        let caches = try FileManager.default.url(
+          for: .cachesDirectory, in: .userDomainMask, appropriateFor: nil, create: true
+        )
+        return try LocalLibrary(location: .file(caches.appending(path: "MiniStreamer.store")))
+      } catch {
+        logger.error("Couldn't open the on-disk store, using memory: \(String(describing: error), privacy: .public)")
+      }
+    }
+    do {
+      return try LocalLibrary(location: .inMemory)
+    } catch {
+      // An in-memory SwiftData container failing to open means the schema itself is broken.
+      fatalError("Couldn't create in-memory store: \(error)")
+    }
+  }
+}

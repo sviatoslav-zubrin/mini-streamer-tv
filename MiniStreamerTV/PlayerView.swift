@@ -11,6 +11,17 @@ import SwiftUI
 /// default controls and the Menu button keep working as people expect.
 struct PlayerView: UIViewControllerRepresentable {
   let source: PlaybackSource
+  /// Called with `(position, duration)` in seconds every few seconds while
+  /// playing and once more when the player closes. Used to save watch progress.
+  let onProgress: (TimeInterval, TimeInterval) -> Void
+
+  /// How often progress is reported during playback. Frequent enough that a
+  /// crash or purge loses little, rare enough not to churn storage.
+  static let progressInterval: TimeInterval = 10
+
+  func makeCoordinator() -> ProgressReporter {
+    ProgressReporter(onProgress: onProgress)
+  }
 
   func makeUIViewController(context: Context) -> AVPlayerViewController {
     let item = AVPlayerItem(url: source.url)
@@ -22,6 +33,7 @@ struct PlayerView: UIViewControllerRepresentable {
     if source.startPosition > 0 {
       player.seek(to: CMTime(seconds: source.startPosition, preferredTimescale: 600))
     }
+    context.coordinator.attach(to: player, interval: Self.progressInterval)
 
     let controller = AVPlayerViewController()
     controller.player = player
@@ -32,9 +44,10 @@ struct PlayerView: UIViewControllerRepresentable {
 
   func updateUIViewController(_ controller: AVPlayerViewController, context: Context) {}
 
-  /// Called when the player is dismissed: stop playback and release the stream
-  /// right away instead of waiting for the controller to deallocate.
-  static func dismantleUIViewController(_ controller: AVPlayerViewController, coordinator: ()) {
+  /// Called when the player is dismissed: report the final position, then stop
+  /// playback and release the stream right away instead of waiting for deallocation.
+  static func dismantleUIViewController(_ controller: AVPlayerViewController, coordinator: ProgressReporter) {
+    coordinator.detach()
     controller.player?.pause()
     controller.player = nil
   }
@@ -46,5 +59,46 @@ struct PlayerView: UIViewControllerRepresentable {
     // "und": undefined language, as the title isn't localized.
     item.extendedLanguageTag = "und"
     return item
+  }
+}
+
+/// Observes an `AVPlayer` and reports its position periodically and on detach.
+@MainActor
+final class ProgressReporter {
+  private let onProgress: (TimeInterval, TimeInterval) -> Void
+  private weak var player: AVPlayer?
+  private var timeObserver: Any?
+
+  init(onProgress: @escaping (TimeInterval, TimeInterval) -> Void) {
+    self.onProgress = onProgress
+  }
+
+  func attach(to player: AVPlayer, interval: TimeInterval) {
+    self.player = player
+    timeObserver = player.addPeriodicTimeObserver(
+      forInterval: CMTime(seconds: interval, preferredTimescale: 600),
+      queue: .main
+    ) { [weak self] _ in
+      // Delivered on the main queue, as requested above.
+      MainActor.assumeIsolated { self?.report() }
+    }
+  }
+
+  func detach() {
+    report()
+    if let player, let timeObserver {
+      player.removeTimeObserver(timeObserver)
+    }
+    timeObserver = nil
+    player = nil
+  }
+
+  private func report() {
+    guard let player, let item = player.currentItem else { return }
+    let position = player.currentTime().seconds
+    let duration = item.duration.seconds
+    // Duration is indefinite until the stream's playlist has loaded.
+    guard position.isFinite, duration.isFinite, duration > 0 else { return }
+    onProgress(position, duration)
   }
 }

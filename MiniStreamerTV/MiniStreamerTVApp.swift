@@ -6,7 +6,6 @@
 //
 
 import AVFoundation
-import Data
 import DesignSystem
 import Features
 import SwiftUI
@@ -15,11 +14,7 @@ import os
 @main
 struct MiniStreamerTVApp: App {
   // Composition root: the only place that knows concrete implementations.
-  @State private var homeViewModel = HomeViewModel(repository: DataFactory.fixtureHomeRepository())
-  @State private var searchViewModel = SearchViewModel(repository: DataFactory.fixtureSearchRepository())
-  private let detailRepository = DataFactory.fixtureMediaDetailRepository()
-  private let playbackSourceProvider = DataFactory.playbackSourceProvider()
-  private let imageURLResolver = DataFactory.imageURLResolver()
+  private let dependencies = AppDependencies.live()
   private let imageLoader = ImageLoader()
 
   init() {
@@ -28,15 +23,10 @@ struct MiniStreamerTVApp: App {
 
   var body: some Scene {
     WindowGroup {
-      RootView(
-        homeViewModel: homeViewModel,
-        searchViewModel: searchViewModel,
-        detailRepository: detailRepository,
-        playbackSourceProvider: playbackSourceProvider
-      )
-      .environment(\.imageURLResolver, imageURLResolver)
-      .environment(\.imageLoader, imageLoader)
-      .preferredColorScheme(.dark)
+      LaunchView(dependencies: dependencies)
+        .environment(\.imageURLResolver, dependencies.imageURLResolver)
+        .environment(\.imageLoader, imageLoader)
+        .preferredColorScheme(.dark)
     }
   }
 

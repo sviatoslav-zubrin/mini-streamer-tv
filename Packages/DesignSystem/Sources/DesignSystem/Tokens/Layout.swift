@@ -55,6 +55,7 @@ public enum Layout {
   #endif
 
   public static let cardCornerRadius: CGFloat = 12
+  public static let progressBarHeight: CGFloat = 6
 
   /// Vertical room inside a carousel so a scaled-up card and its shadow aren't cut off.
   public static var focusOverflow: CGFloat {

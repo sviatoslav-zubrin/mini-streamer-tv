@@ -9,6 +9,8 @@ struct MediaCard: View {
   /// Screen-specific prefix for the accessibility identifier, e.g. "home.card"
   /// → "home.card.movie-27205". Used by UI tests.
   var identifierPrefix = "home.card"
+  /// Watched fraction; shows a progress bar over the poster when set (Continue Watching).
+  var progress: Double?
   let action: () -> Void
 
   @Environment(\.imageURLResolver) private var resolver
@@ -18,6 +20,12 @@ struct MediaCard: View {
     FocusableCard(action: action) {
       RemoteImage(url: posterURL, size: Layout.posterSize) {
         PosterPlaceholder(title: item.title)
+      }
+      .overlay(alignment: .bottom) {
+        if let progress {
+          ProgressBar(fraction: progress)
+            .padding(12)
+        }
       }
     }
     .accessibilityLabel(item.title)

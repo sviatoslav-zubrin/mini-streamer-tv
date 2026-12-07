@@ -23,9 +23,10 @@ App targets (tvOS / iOS / macOS later)   ← composition root, platform shells
    Features (Home, Detail, Player, Search, Profile)   ← Views + ViewModels
         │
    DesignSystem  ·  Domain  ←──── Data ────→ Networking
-                      ▲            │
-                      │            └──────→ Persistence (SwiftData)
-                      └── entities, repository protocols, use cases
+                    ▲  ▲           │
+                    │  │           └──────→ Persistence (SwiftData)
+                    │  └──────────────────────────┘
+                    └── entities, repository protocols, use cases
 ```
 
 ### Layers
@@ -33,7 +34,7 @@ App targets (tvOS / iOS / macOS later)   ← composition root, platform shells
 - **Domain** — entities (`Title`, `Season`, `WatchProgress`…), repository protocols, use cases *only where there is real business logic*. Pure Swift, Foundation only, platform-agnostic.
 - **Data** — repository implementations, TMDB DTOs (`Codable`), DTO→entity mappers, remote/local data sources. Depends on Domain, Networking, Persistence.
 - **Networking** — generic, TMDB-agnostic HTTP client: request builder, endpoint protocol, error mapping, retry/cancellation. No Domain types.
-- **Persistence** — SwiftData `@Model` types, `ModelContainer` setup, local data source implementations. SwiftData models never leave this package; map to Domain entities at the boundary.
+- **Persistence** — SwiftData `@Model` types, `ModelContainer` setup, local data source implementations. Depends on Domain: its `@ModelActor` `LocalStore` returns Domain entities. SwiftData models never leave this package; map to Domain entities at the boundary. Data's repositories wrap the store (error mapping, future sync).
 - **DesignSystem** — shared UI primitives: colors, typography, layout constants, image loading/caching, reusable components. Platform differences are handled here with `#if os(...)`.
 - **Features** — SwiftUI Views and `@Observable` ViewModels, one module/folder per feature. ViewModels depend on repository protocols / use cases, never on concrete Data types.
 - **App targets** — composition root (builds the dependency graph), navigation shell (`TabView`, `NavigationStack`), platform-specific services (e.g. the `AVPlayerViewController` wrapper), Top Shelf extension.
@@ -83,6 +84,7 @@ Rules:
 - Performance: `LazyHStack`/`LazyVStack`, downsample images to display size, cancel image loads for off-screen cells, avoid heavy work in `body`.
 - Playback: `AVPlayerViewController` hidden behind a small `PlayerService`/protocol. Custom overlay must not break the default transport controls or Menu-button behavior.
 - Local storage on tvOS can be purged by the system. **Treat everything on disk as re-creatable**, cache only what can be re-downloaded, and treat anything that must survive (My List, watch progress) as needing a sync/backup strategy. Flag any persistence decision for tvOS explicitly and verify it on device/simulator — do not assume iOS behavior.
+  - **Current decision:** My List, watch progress and profiles are stored **on device only** (SwiftData), at `Library/Caches/MiniStreamer.store` (chosen in the app target's `AppDependencies`; verified on the simulator, still to verify on a real Apple TV). The purge risk is accepted: a purged store means a new default profile with an empty library. A sync/backup layer, if added, goes into Data's `Local*Repository` types; callers only see the Domain protocols.
 
 ### iOS / iPadOS
 - Same ViewModels; touch-first Views. Use size classes for iPad layouts.
@@ -118,6 +120,7 @@ Three separate model families. **Never share a type across them**; map at the bo
 | `Profile` | Profile picker | `id: UUID`, `name`, `avatar`, `isKids` |
 | `WatchProgress` | Resume / Continue Watching | `mediaID`, `profileID`, `position`, `duration`, `updatedAt`, computed `fraction`, `isFinished` |
 | `ListEntry` | My List item | `mediaID`, `profileID`, `addedAt` |
+| `ContinueWatchingEntry` | Continue Watching row item | `item: MediaItem`, `progress: WatchProgress` |
 | `PlaybackSource` | What the player needs | `url`, `title`, `startPosition` |
 
 ### Model rules
@@ -143,6 +146,8 @@ Keep this small and store only what can't be re-downloaded (tvOS storage can be 
 - Optional `CachedMediaRecord` for offline-ish rendering: purgeable cache, subject to TMDB's cache TTL.
 
 Store `kind` as a raw string/int and the TMDB ID as `Int`. Don't store Domain enums with associated values directly in SwiftData.
+
+Each record has a string `key` with `@Attribute(.unique)` (e.g. `"<profileID>|<kind>|<tmdbID>"`) so saves update instead of duplicating; `#Unique` needs iOS/tvOS 18. `CachedMediaRecord` (title summaries for My List / Continue Watching) expires after `LocalStore.cacheMaxAge` and is purged at launch.
 
 ## Data & TMDB
 
@@ -173,18 +178,22 @@ Store `kind` as a raw string/int and the TMDB ID as `Int`. Don't store Domain en
 
 ## Build & run
 
-> Update scheme/destination names to match the project once it exists.
-
 ```bash
-# Package tests (fast, no simulator for pure-Swift packages)
+# Package tests (fast, no simulator; tvOS-only views are compiled out on macOS)
 swift test --package-path Packages/Domain
+swift test --package-path Packages/Persistence
 swift test --package-path Packages/Data
+swift test --package-path Packages/DesignSystem
+swift test --package-path Packages/Features
 
-# tvOS app
-xcodebuild -scheme MiniStreamerTV -destination 'platform=tvOS Simulator,name=Apple TV 4K (3rd generation)' build
+# Compile a package's tvOS-only code
+(cd Packages/Features && xcodebuild build -scheme Features -destination 'generic/platform=tvOS Simulator')
 
-# iOS app
-xcodebuild -scheme MiniStreamerIOS -destination 'platform=iOS Simulator,name=iPad Pro 13-inch (M4)' build
+# tvOS app (+ UI tests; they pass -uiTestsInMemoryStore so each run starts with an empty library)
+xcodebuild -scheme MiniStreamerTV -destination 'platform=tvOS Simulator,name=Apple TV 4K (4th generation)' test
+
+# iOS app (still the template; step 7)
+xcodebuild -scheme MiniStreamer -destination 'generic/platform=iOS Simulator' build
 ```
 
 Before finishing a change: build the tvOS **and** iOS schemes, and run the tests of every package you touched.

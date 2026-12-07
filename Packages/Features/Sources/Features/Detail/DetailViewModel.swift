@@ -15,21 +15,35 @@ public final class DetailViewModel {
   }
 
   public private(set) var state: State = .idle
+  public private(set) var isInMyList = false
+  /// Where to resume playback; `nil` when the title wasn't started or was finished.
+  public private(set) var resumePosition: TimeInterval?
 
   private let summary: MediaItem
   private let repository: any MediaDetailRepository
+  private let myList: any MyListRepository
+  private let watchProgress: any WatchProgressRepository
+  private let profileID: UUID
   private let locale: Locale
 
   /// - Parameter locale: Used to format runtime and rating; injectable for tests.
   public init(
     item: MediaItem,
     repository: any MediaDetailRepository,
+    myList: any MyListRepository,
+    watchProgress: any WatchProgressRepository,
+    profileID: UUID,
     locale: Locale = .autoupdatingCurrent
   ) {
     self.summary = item
     self.repository = repository
+    self.myList = myList
+    self.watchProgress = watchProgress
+    self.profileID = profileID
     self.locale = locale
   }
+
+  public var canResume: Bool { resumePosition != nil }
 
   /// The loaded detail, if any.
   public var detail: MediaDetail? {
@@ -95,6 +109,37 @@ public final class DetailViewModel {
       state = .idle
     } catch {
       state = .failed(error)
+    }
+  }
+
+  /// Reloads My List membership and the resume position. Call whenever the
+  /// screen appears or the user's library changed (e.g. after the player closes).
+  /// Storage errors leave the defaults: not in My List, play from the start.
+  public func refreshLibraryState() async {
+    async let inList = try? myList.contains(summary.id, for: profileID)
+    async let progress = try? watchProgress.progress(for: summary.id, profileID: profileID)
+
+    isInMyList = await inList ?? false
+    if let progress = await progress ?? nil, progress.position > 0, !progress.isFinished {
+      resumePosition = progress.position
+    } else {
+      resumePosition = nil
+    }
+  }
+
+  /// Adds the title to My List or removes it. Updates the button immediately and
+  /// rolls back if saving fails.
+  public func toggleMyList() async {
+    let wasInList = isInMyList
+    isInMyList.toggle()
+    do {
+      if wasInList {
+        try await myList.remove(summary.id, for: profileID)
+      } else {
+        try await myList.add(item, for: profileID)
+      }
+    } catch {
+      isInMyList = wasInList
     }
   }
 }

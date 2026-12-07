@@ -8,10 +8,14 @@ import XCTest
 /// Interstellar (movie-157336). Detail fixtures exist for Dune: Part Two,
 /// Oppenheimer, Inception, The Last of Us and Breaking Bad only.
 extension XCTestCase {
-  /// Launches the app and waits for Home to finish loading.
+  /// Launches the app with an empty in-memory library (no My List, no progress)
+  /// and waits for Home to finish loading.
   @MainActor
   func launchApp() -> XCUIApplication {
     let app = XCUIApplication()
+    // Matches `AppDependencies.inMemoryStoreArgument`: each test starts clean and
+    // nothing a test saves leaks into the next run.
+    app.launchArguments.append("-uiTestsInMemoryStore")
     app.launch()
     XCTAssertTrue(app.buttons["home.featured.moreInfo"].waitForExistence(timeout: 10))
     return app

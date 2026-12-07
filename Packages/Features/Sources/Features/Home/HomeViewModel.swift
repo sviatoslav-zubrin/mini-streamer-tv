@@ -13,7 +13,7 @@ public final class HomeViewModel {
   }
 
   public enum Intent: Equatable {
-    /// The user picked a title (card or banner). Navigation to Detail comes later.
+    /// The user picked a title (card or banner).
     case select(MediaID)
   }
 
@@ -21,10 +21,26 @@ public final class HomeViewModel {
   /// Last title the user selected; the view uses it to restore focus after returning from Detail.
   public private(set) var lastSelectedItemID: MediaID?
 
-  private let repository: any HomeRepository
+  /// The profile's started titles; empty hides the row.
+  public private(set) var continueWatching: [ContinueWatchingEntry] = []
+  /// The profile's saved titles; empty hides the row.
+  public private(set) var myList: [MediaItem] = []
 
-  public init(repository: any HomeRepository) {
+  private let repository: any HomeRepository
+  private let myListRepository: any MyListRepository
+  private let watchProgressRepository: any WatchProgressRepository
+  private let profileID: UUID
+
+  public init(
+    repository: any HomeRepository,
+    myList: any MyListRepository,
+    watchProgress: any WatchProgressRepository,
+    profileID: UUID
+  ) {
     self.repository = repository
+    self.myListRepository = myList
+    self.watchProgressRepository = watchProgress
+    self.profileID = profileID
   }
 
   /// Loads the feed unless it's already loading or loaded. Call from `.task` so
@@ -45,6 +61,21 @@ public final class HomeViewModel {
       state = .idle
     } catch {
       state = .failed(error)
+    }
+  }
+
+  /// Reloads Continue Watching and My List from local storage. Unlike the feed,
+  /// these change while the app runs (Detail, player), so call this every time
+  /// Home appears. Storage errors keep the rows as they were.
+  public func refreshPersonalRows() async {
+    async let continueWatching = try? watchProgressRepository.continueWatching(for: profileID)
+    async let myList = try? myListRepository.items(for: profileID)
+
+    if let entries = await continueWatching {
+      self.continueWatching = entries
+    }
+    if let items = await myList {
+      self.myList = items
     }
   }
 

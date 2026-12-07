@@ -9,12 +9,13 @@ let package = Package(
     .library(name: "Data", targets: ["Data"])
   ],
   dependencies: [
-    .package(path: "../Domain")
+    .package(path: "../Domain"),
+    .package(path: "../Persistence"),
   ],
   targets: [
     .target(
       name: "Data",
-      dependencies: ["Domain"],
+      dependencies: ["Domain", "Persistence"],
       resources: [.process("Fixtures")]
     ),
     .testTarget(name: "DataTests", dependencies: ["Data"]),
