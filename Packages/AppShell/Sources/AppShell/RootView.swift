@@ -1,3 +1,5 @@
+// tvOS only for now, see `AppRootView`.
+#if os(tvOS)
 import Data
 import Domain
 import Features
@@ -7,7 +9,7 @@ import os
 /// Navigation shell for tvOS: a top tab bar (Home, Search, About), each content tab with its own
 /// navigation stack pushing Detail, and the player presented full screen over everything.
 ///
-/// Navigation lives in the app target, not in Features: screens only report
+/// Navigation lives in the app shell, not in Features: screens only report
 /// intents (`onSelect`, `onPlay`) and the shell decides where they lead.
 ///
 /// tvOS behavior worth knowing:
@@ -88,10 +90,9 @@ struct RootView: View {
     }
     .environment(\.libraryRevision, libraryRevision)
     .fullScreenCover(item: $playback, onDismiss: playerDidClose) { session in
-      PlayerView(source: session.source) { position, duration in
+      PlayerScreen(source: session.source) { position, duration in
         saveProgress(for: session.item, position: position, duration: duration)
       }
-      .ignoresSafeArea()
     }
   }
 
@@ -154,3 +155,4 @@ struct RootView: View {
     }
   }
 }
+#endif

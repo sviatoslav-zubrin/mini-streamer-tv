@@ -1,14 +1,17 @@
+#if canImport(UIKit)
 import AVKit
 import Domain
 import SwiftUI
 
-/// Full-screen system player for a `PlaybackSource`.
+/// The system player for a `PlaybackSource`. Present it through `PlayerScreen`,
+/// which adds what each platform needs around it.
 ///
 /// Wraps `AVPlayerViewController` instead of SwiftUI's `VideoPlayer`: on tvOS the
 /// controller brings the full system experience for free: transport bar, Siri
 /// Remote scrubbing and skip gestures, the Info/Audio/Subtitles panels, and voice
 /// commands like "skip ahead 15 seconds". Nothing here customizes those, so the
-/// default controls and the Menu button keep working as people expect.
+/// default controls and the Menu button keep working as people expect. The same
+/// controller gives iOS its touch controls.
 struct PlayerView: UIViewControllerRepresentable {
   let source: PlaybackSource
   /// Called with `(position, duration)` in seconds every few seconds while
@@ -61,44 +64,4 @@ struct PlayerView: UIViewControllerRepresentable {
     return item
   }
 }
-
-/// Observes an `AVPlayer` and reports its position periodically and on detach.
-@MainActor
-final class ProgressReporter {
-  private let onProgress: (TimeInterval, TimeInterval) -> Void
-  private weak var player: AVPlayer?
-  private var timeObserver: Any?
-
-  init(onProgress: @escaping (TimeInterval, TimeInterval) -> Void) {
-    self.onProgress = onProgress
-  }
-
-  func attach(to player: AVPlayer, interval: TimeInterval) {
-    self.player = player
-    timeObserver = player.addPeriodicTimeObserver(
-      forInterval: CMTime(seconds: interval, preferredTimescale: 600),
-      queue: .main
-    ) { [weak self] _ in
-      // Delivered on the main queue, as requested above.
-      MainActor.assumeIsolated { self?.report() }
-    }
-  }
-
-  func detach() {
-    report()
-    if let player, let timeObserver {
-      player.removeTimeObserver(timeObserver)
-    }
-    timeObserver = nil
-    player = nil
-  }
-
-  private func report() {
-    guard let player, let item = player.currentItem else { return }
-    let position = player.currentTime().seconds
-    let duration = item.duration.seconds
-    // Duration is indefinite until the stream's playlist has loaded.
-    guard position.isFinite, duration.isFinite, duration > 0 else { return }
-    onProgress(position, duration)
-  }
-}
+#endif

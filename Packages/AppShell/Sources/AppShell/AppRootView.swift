@@ -1,23 +1,32 @@
+// tvOS only for now: `RootView` needs Home, Detail and Search, which have no
+// iOS views yet (roadmap step 7, chunk 3).
+#if os(tvOS)
 import Data
 import Domain
 import Features
 import SwiftUI
 import os
 
+/// The root of the app: the one view an app target puts in its window.
+///
 /// Prepares what the app needs before showing it: the current profile (until a
 /// profile picker exists, the single default profile created on first launch)
 /// and the image URL configuration (live TMDB needs one request for it).
-struct LaunchView: View {
+public struct AppRootView: View {
   private struct Session {
     let profileID: UUID
     let imageURLResolver: any ImageURLResolver
   }
 
-  let dependencies: AppDependencies
+  private let dependencies: AppDependencies
 
   @State private var session: Session?
 
-  var body: some View {
+  public init(dependencies: AppDependencies) {
+    self.dependencies = dependencies
+  }
+
+  public var body: some View {
     if let session {
       RootView(dependencies: dependencies, profileID: session.profileID)
         .environment(\.imageURLResolver, session.imageURLResolver)
@@ -46,3 +55,4 @@ struct LaunchView: View {
     }
   }
 }
+#endif

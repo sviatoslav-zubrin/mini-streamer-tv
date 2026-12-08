@@ -1,6 +1,9 @@
 import Features
 import SwiftUI
-import UIKit
+
+#if canImport(UIKit)
+  import UIKit
+#endif
 
 extension AboutInfo {
   /// Asset catalog name for TMDB's official logo (downloaded from TMDB's brand
@@ -17,7 +20,11 @@ extension AboutInfo {
       case .fixtures: "Bundled sample data (TMDB format)"
       }
     // Show the logo only once it's actually in the asset catalog.
-    let logo = UIImage(named: tmdbLogoAssetName, in: bundle, with: nil) != nil ? Image(tmdbLogoAssetName) : nil
+    #if canImport(UIKit)
+      let logo = UIImage(named: tmdbLogoAssetName, in: bundle, with: nil) != nil ? Image(tmdbLogoAssetName) : nil
+    #else
+      let logo: Image? = nil
+    #endif
     return AboutInfo(
       appName: "MiniStreamer",
       version: "Version \(version) (\(build))",

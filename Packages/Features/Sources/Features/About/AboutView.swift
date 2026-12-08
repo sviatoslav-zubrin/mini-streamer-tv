@@ -1,7 +1,7 @@
 import DesignSystem
 import SwiftUI
 
-/// What the About screen shows. Built by the app target, which knows its
+/// What the About screen shows. Built by the app shell, which knows the app's
 /// version, data source and assets.
 public struct AboutInfo {
   public let appName: String

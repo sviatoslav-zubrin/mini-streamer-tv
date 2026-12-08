@@ -4,8 +4,8 @@ import Foundation
 import os
 
 /// Everything the screens need, built once at launch: the composition root's
-/// concrete choices in one place.
-struct AppDependencies {
+/// concrete choices in one place, shared by the apps.
+public struct AppDependencies: Sendable {
   /// Launch argument UI tests pass to start every run with an empty, in-memory
   /// library instead of whatever a previous run left on disk.
   static let inMemoryStoreArgument = "-uiTestsInMemoryStore"
@@ -14,7 +14,7 @@ struct AppDependencies {
   static let useFixturesArgument = "-useFixtures"
 
   /// Where catalog data (Home, Detail, Search) comes from.
-  enum CatalogSource {
+  enum CatalogSource: Equatable, Sendable {
     case fixtures
     /// Live TMDB with the v4 read access token. Never log the token.
     case tmdb(accessToken: String)
@@ -27,10 +27,12 @@ struct AppDependencies {
   let playbackSourceProvider: any PlaybackSourceProvider
   let library: LocalLibrary
 
-  static func live(
-    arguments: [String] = ProcessInfo.processInfo.arguments,
-    infoDictionary: [String: Any] = Bundle.main.infoDictionary ?? [:]
-  ) -> AppDependencies {
+  /// The dependencies for the running app, chosen from its launch arguments and Info.plist.
+  public static func live() -> AppDependencies {
+    live(arguments: ProcessInfo.processInfo.arguments, infoDictionary: Bundle.main.infoDictionary ?? [:])
+  }
+
+  static func live(arguments: [String], infoDictionary: [String: Any]) -> AppDependencies {
     let source = catalogSource(arguments: arguments, infoDictionary: infoDictionary)
     let catalog: DataFactory.Catalog
     switch source {
@@ -79,18 +81,31 @@ struct AppDependencies {
     return .tmdb(accessToken: token)
   }
 
+  /// Where the on-disk store lives.
+  ///
   /// tvOS has no guaranteed persistent local storage: apps can reliably write
-  /// only to Caches, which the system may purge when space runs low. So the
+  /// only to Caches, which the system may purge when space runs low. So there the
   /// store lives in Caches and is treated as best effort (see `LocalStore`).
-  /// If it can't be opened, fall back to memory so the app still works.
+  /// iOS has persistent storage, so My List and progress go to Application
+  /// Support, which the system doesn't purge.
+  static var storeDirectory: FileManager.SearchPathDirectory {
+    #if os(tvOS)
+      .cachesDirectory
+    #else
+      .applicationSupportDirectory
+    #endif
+  }
+
+  /// If the store can't be opened, fall back to memory so the app still works.
   private static func makeLibrary(inMemory: Bool) -> LocalLibrary {
     let logger = Logger(subsystem: "MiniStreamer", category: "Persistence")
     if !inMemory {
       do {
-        let caches = try FileManager.default.url(
-          for: .cachesDirectory, in: .userDomainMask, appropriateFor: nil, create: true
+        // `create: true` matters on iOS: Application Support doesn't exist in a fresh install.
+        let directory = try FileManager.default.url(
+          for: storeDirectory, in: .userDomainMask, appropriateFor: nil, create: true
         )
-        return try LocalLibrary(location: .file(caches.appending(path: "MiniStreamer.store")))
+        return try LocalLibrary(location: .file(directory.appending(path: "MiniStreamer.store")))
       } catch {
         logger.error("Couldn't open the on-disk store, using memory: \(String(describing: error), privacy: .public)")
       }

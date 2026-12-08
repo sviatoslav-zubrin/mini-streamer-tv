@@ -26,6 +26,9 @@
     }, {
       "kind": "local",
       "path": "Packages/Persistence",
+    }, {
+      "kind": "local",
+      "path": "Packages/AppShell",
     },
   ],
   "files": [
@@ -209,6 +212,10 @@
           "build-phase": { "build-phase": "frameworks" },
         }, {
           "product-name": "Persistence",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "AppShell",
+          "product-name": "AppShell",
           "build-phase": { "build-phase": "frameworks" },
         }, {
           "package": "Data",

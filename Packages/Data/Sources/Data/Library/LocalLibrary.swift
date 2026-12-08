@@ -8,7 +8,7 @@ public struct LocalLibrary: Sendable {
   public enum Location: Sendable {
     /// Nothing touches disk (tests, previews, UI tests).
     case inMemory
-    /// A store file at this URL, chosen by the app target for its platform.
+    /// A store file at this URL, chosen by the app shell for its platform.
     case file(URL)
   }
 
