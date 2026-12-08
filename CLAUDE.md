@@ -18,8 +18,10 @@ This is a non-commercial learning/portfolio project. The author is an experience
 Dependency rule: **dependencies point inward**. Nothing in Domain knows about SwiftUI, SwiftData, URLSession, or TMDB.
 
 ```
-App targets (tvOS / iOS / macOS later)   ← composition root, platform shells
+App targets (tvOS / iOS / macOS later)   ← entry points, assets
         │
+   AppShell   ← composition root, navigation, player (shared by the apps)
+        │        also uses Domain, Data, DesignSystem
    Features (Home, Detail, Player, Search, Profile)   ← Views + ViewModels
         │
    DesignSystem  ·  Domain  ←──── Data ────→ Networking
@@ -37,7 +39,8 @@ App targets (tvOS / iOS / macOS later)   ← composition root, platform shells
 - **Persistence** — SwiftData `@Model` types, `ModelContainer` setup, local data source implementations. Depends on Domain: its `@ModelActor` `LocalStore` returns Domain entities. SwiftData models never leave this package; map to Domain entities at the boundary. Data's repositories wrap the store (error mapping, future sync).
 - **DesignSystem** — shared UI primitives: colors, typography, layout constants, image loading/caching, reusable components. Platform differences are handled here with `#if os(...)`.
 - **Features** — SwiftUI Views and `@Observable` ViewModels, one module/folder per feature. ViewModels depend on repository protocols / use cases, never on concrete Data types.
-- **App targets** — composition root (builds the dependency graph), navigation shell (`TabView`, `NavigationStack`), platform-specific services (e.g. the `AVPlayerViewController` wrapper), Top Shelf extension.
+- **AppShell** — what both apps share above Features: composition root (`AppDependencies`, builds the dependency graph), launch, navigation shell (`TabView`, `NavigationStack`), the `AVPlayerViewController` wrapper and audio session setup. Depends on Domain, Data, DesignSystem, Features. Public API is `AppDependencies.live()`, `AppRootView` and `AppSetup`.
+- **App targets** — thin: the `@main` entry point, assets (app icon, TMDB logo) and later extensions such as Top Shelf.
 
 Keep it simple: `ViewModel → Repository protocol → Remote/Local data source`. Do not add use cases, coordinators, or generic abstractions without a concrete need.
 
@@ -46,18 +49,18 @@ Keep it simple: `ViewModel → Repository protocol → Remote/Local data source`
 Layers live in **local Swift packages** under `Packages/` so the compiler enforces boundaries (a package cannot import what it doesn't declare).
 
 ```
-MiniStreamer.xcodeproj / .xcworkspace
-├── Apps/
-│   ├── MiniStreamerTV/          # tvOS app target + TopShelf extension
-│   ├── MiniStreamerIOS/         # iOS + iPadOS app target
-│   └── MiniStreamerMac/         # macOS — placeholder, later
+MiniStreamer.xcodeproj
+├── MiniStreamerTV/              # tvOS app target
+├── MiniStreamer/                # iOS + iPadOS app target
+├── Config/                      # xcconfig files + App-Info.plist, shared by both apps
 ├── Packages/
 │   ├── Domain/
 │   ├── Networking/
 │   ├── Persistence/
 │   ├── Data/
 │   ├── DesignSystem/
-│   └── Features/                # may split per feature later
+│   ├── Features/                # may split per feature later
+│   └── AppShell/
 └── CLAUDE.md
 ```
 
@@ -72,7 +75,7 @@ Rules:
 
 ### Shared across platforms
 - Domain, Data, Networking, Persistence, and ViewModels are platform-agnostic. No `#if os(...)` in them.
-- Platform differences belong in Views, DesignSystem, or the app target. Prefer small protocols injected from the app target (e.g. `PlayerService`) over `#if` scattered through features.
+- Platform differences belong in Views, DesignSystem, AppShell, or the app target. Prefer small protocols injected from AppShell (e.g. `PlayerService`) over `#if` scattered through features.
 - Use `#if os(tvOS)` / `#if os(iOS)` sparingly and as locally as possible; prefer separate files (`Foo+tvOS.swift`) when a block grows past a few lines.
 
 ### tvOS (primary)
@@ -84,10 +87,12 @@ Rules:
 - Performance: `LazyHStack`/`LazyVStack`, downsample images to display size, cancel image loads for off-screen cells, avoid heavy work in `body`.
 - Playback: `AVPlayerViewController` hidden behind a small `PlayerService`/protocol. Custom overlay must not break the default transport controls or Menu-button behavior.
 - Local storage on tvOS can be purged by the system. **Treat everything on disk as re-creatable**, cache only what can be re-downloaded, and treat anything that must survive (My List, watch progress) as needing a sync/backup strategy. Flag any persistence decision for tvOS explicitly and verify it on device/simulator — do not assume iOS behavior.
-  - **Current decision:** My List, watch progress and profiles are stored **on device only** (SwiftData), at `Library/Caches/MiniStreamer.store` (chosen in the app target's `AppDependencies`; verified on the simulator, still to verify on a real Apple TV). The purge risk is accepted: a purged store means a new default profile with an empty library. A sync/backup layer, if added, goes into Data's `Local*Repository` types; callers only see the Domain protocols.
+  - **Current decision:** My List, watch progress and profiles are stored **on device only** (SwiftData), at `Library/Caches/MiniStreamer.store` (chosen in AppShell's `AppDependencies`; verified on the simulator, still to verify on a real Apple TV). The purge risk is accepted: a purged store means a new default profile with an empty library. A sync/backup layer, if added, goes into Data's `Local*Repository` types; callers only see the Domain protocols.
 
 ### iOS / iPadOS
-- Same ViewModels; touch-first Views. Use size classes for iPad layouts.
+- Same ViewModels; touch-first Views (`Foo+iOS.swift`). Use size classes for iPad layouts: screens pick a `LayoutMetrics` preset (`compact` / `regular`) and pass it down in `\.layoutMetrics`.
+- The store is at `Application Support/MiniStreamer.store`: unlike on tvOS, it persists.
+- The player has its own close button, since `AVPlayerViewController` in a SwiftUI full-screen cover shows none.
 - Don't carry tvOS-only focus APIs into iOS views.
 
 ### macOS (later)
@@ -152,7 +157,7 @@ Each record has a string `key` with `@Attribute(.unique)` (e.g. `"<profileID>|<k
 ## Data & TMDB
 
 - Source: TMDB API (metadata and images). Attribution is mandatory: show the TMDB logo and the text "This product uses the TMDB API but is not endorsed or certified by TMDB" in the About/Credits screen.
-- API key/token is read from a git-ignored `Secrets.xcconfig` (see `Secrets.example.xcconfig`). **Never commit keys, never log them.**
+- API key/token is read from a git-ignored `Secrets.xcconfig` (see `Secrets.example.xcconfig`). **Never commit keys, never log them.** It reaches both apps through `Config/App.xcconfig` (their base configuration) and the shared `Config/App-Info.plist`.
 - Respect TMDB's cache guidance (don't keep cached TMDB data longer than the permitted TTL).
 - Development flow: start with bundled JSON fixtures of saved TMDB responses (`Fixtures/`), then switch to live calls behind the same repository protocols. Previews, UI tests and unit tests should use the fixtures.
 - Playback uses a public HLS sample stream (e.g. Apple's `bipbop_adv_example_hevc`), configured in one place.
@@ -163,7 +168,7 @@ Each record has a string `key` with `@Attribute(.unique)` (e.g. `"<profileID>|<k
 - `@Observable @MainActor` ViewModels; async work via structured concurrency; no `DispatchQueue` unless unavoidable.
 - Domain entities are `Sendable` value types. DTOs are separate from entities and never reach Views.
 - Errors: typed errors per layer, mapped at layer boundaries. ViewModels expose a simple view state (`idle / loading / loaded / failed`).
-- Dependency injection via initializers (protocol types). No singletons, no service locators. Composition happens in the app target.
+- Dependency injection via initializers (protocol types). No singletons, no service locators. Composition happens in AppShell's `AppDependencies`.
 - SwiftUI Views stay small; extract subviews instead of nesting. Every reusable component gets a `#Preview`.
 - No force unwraps or `try!` outside tests/previews. No `print` — use `os.Logger`.
 - Prefer SwiftLint/swift-format if configured; follow the repo config rather than personal style.
@@ -173,7 +178,7 @@ Each record has a string `key` with `@Attribute(.unique)` (e.g. `"<profileID>|<k
 - Domain use cases and ViewModels: unit tests with fake repositories (hand-written fakes, no mocking framework).
 - Data: mapper tests and repository tests against fixture JSON and a stubbed `URLProtocol`/HTTP client.
 - Persistence: tests with an in-memory `ModelContainer`.
-- UI/focus: a small set of UI tests on tvOS driving the Siri Remote via `XCUIRemote` for focus traversal and focus restoration.
+- UI/focus: a small set of UI tests on tvOS driving the Siri Remote via `XCUIRemote` for focus traversal and focus restoration, and a few touch flows on iOS.
 - New logic ships with tests. Don't change production code just to make a test pass without saying so.
 
 ## Build & run
@@ -185,15 +190,21 @@ swift test --package-path Packages/Persistence
 swift test --package-path Packages/Data
 swift test --package-path Packages/DesignSystem
 swift test --package-path Packages/Features
+swift test --package-path Packages/Networking
+swift test --package-path Packages/AppShell
 
 # Compile a package's tvOS-only code
 (cd Packages/Features && xcodebuild build -scheme Features -destination 'generic/platform=tvOS Simulator')
 
-# tvOS app (+ UI tests; they pass -uiTestsInMemoryStore so each run starts with an empty library)
+# UI tests of both apps pass -useFixtures (no token or live data) and
+# -uiTestsInMemoryStore (each run starts with an empty library)
+
+# tvOS app
 xcodebuild -scheme MiniStreamerTV -destination 'platform=tvOS Simulator,name=Apple TV 4K (4th generation)' test
 
-# iOS app (still the template; step 7)
-xcodebuild -scheme MiniStreamer -destination 'generic/platform=iOS Simulator' build
+# iOS app, on an iPhone and on an iPad
+xcodebuild -scheme MiniStreamer -destination 'platform=iOS Simulator,name=iPhone 17' test
+xcodebuild -scheme MiniStreamer -destination 'platform=iOS Simulator,name=iPad Pro 11-inch (M5)' test
 ```
 
 Before finishing a change: build the tvOS **and** iOS schemes, and run the tests of every package you touched.

@@ -78,6 +78,17 @@
         "frameworks",
         "resources",
       ],
+      "package-product-members": [
+        {
+          "package": "AppShell",
+          "product-name": "AppShell",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "DesignSystem",
+          "product-name": "DesignSystem",
+          "build-phase": { "build-phase": "frameworks" },
+        },
+      ],
       "build-settings": {
         "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
         "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
