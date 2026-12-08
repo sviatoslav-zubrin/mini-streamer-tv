@@ -31,6 +31,6 @@ public struct ProgressBar: View {
     ProgressBar(fraction: 0.4)
       .padding(12)
   }
-  .frame(width: Layout.posterSize.width, height: Layout.posterSize.height)
+  .frame(width: LayoutMetrics.platformDefault.posterSize.width, height: LayoutMetrics.platformDefault.posterSize.height)
   .clipShape(RoundedRectangle(cornerRadius: Layout.cardCornerRadius))
 }

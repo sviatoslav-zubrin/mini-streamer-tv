@@ -7,6 +7,7 @@ import SwiftUI
 struct FeaturedBanner<Actions: View>: View {
   let item: MediaItem
   private let actions: Actions
+  @Environment(\.layoutMetrics) private var metrics
 
   init(item: MediaItem, @ViewBuilder actions: () -> Actions) {
     self.item = item
@@ -34,10 +35,10 @@ struct FeaturedBanner<Actions: View>: View {
       actions
         .padding(.top, 8)
     }
-    .frame(maxWidth: Layout.bannerTextMaxWidth, alignment: .leading)
-    .padding(.horizontal, Layout.screenHorizontalInset)
-    .padding(.bottom, Layout.screenVerticalInset)
-    .frame(maxWidth: .infinity, minHeight: Layout.bannerHeight, alignment: .bottomLeading)
+    .frame(maxWidth: metrics.bannerTextMaxWidth, alignment: .leading)
+    .padding(.horizontal, metrics.screenHorizontalInset)
+    .padding(.bottom, metrics.screenVerticalInset)
+    .frame(maxWidth: .infinity, minHeight: metrics.bannerHeight, alignment: .bottomLeading)
     .background { BackdropView(asset: item.backdrop) }
   }
 

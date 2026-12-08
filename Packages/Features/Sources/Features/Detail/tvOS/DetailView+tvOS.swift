@@ -16,6 +16,7 @@ public struct DetailView: View {
   private let onPlay: (_ startPosition: TimeInterval) -> Void
 
   @Environment(\.libraryRevision) private var libraryRevision
+  @Environment(\.layoutMetrics) private var metrics
   @FocusState private var isPlayFocused: Bool
 
   /// - Parameter onPlay: Called with the position to start from (the resume
@@ -27,7 +28,7 @@ public struct DetailView: View {
 
   public var body: some View {
     ScrollView(.vertical) {
-      VStack(alignment: .leading, spacing: Layout.detailSectionSpacing) {
+      VStack(alignment: .leading, spacing: metrics.detailSectionSpacing) {
         DetailHeader(item: viewModel.item, metadata: viewModel.metadata, tagline: viewModel.tagline) {
           actions
         }
@@ -41,7 +42,7 @@ public struct DetailView: View {
           .accessibilityIdentifier("detail.cast")
         }
       }
-      .padding(.bottom, Layout.screenVerticalInset)
+      .padding(.bottom, metrics.screenVerticalInset)
     }
     // Same edge-to-edge layout as Home: backdrop bleeds, content applies safe insets.
     .ignoresSafeArea(edges: [.horizontal, .top])
@@ -54,7 +55,7 @@ public struct DetailView: View {
 
   private var actions: some View {
     VStack(alignment: .leading, spacing: 16) {
-      HStack(spacing: Layout.detailButtonSpacing) {
+      HStack(spacing: metrics.detailButtonSpacing) {
         Button {
           onPlay(viewModel.resumePosition ?? 0)
         } label: {

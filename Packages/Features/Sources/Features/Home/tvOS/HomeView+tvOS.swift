@@ -26,6 +26,7 @@ public struct HomeView: View {
   private let onSelect: (MediaItem) -> Void
 
   @Environment(\.libraryRevision) private var libraryRevision
+  @Environment(\.layoutMetrics) private var metrics
   @FocusState private var isBannerFocused: Bool
   @State private var selectionSource: SelectionSource?
   /// One-shot focus requests per shelf; each `CarouselRow` clears its entry once applied.
@@ -68,7 +69,7 @@ public struct HomeView: View {
 
   private func feedView(_ feed: HomeFeed) -> some View {
     ScrollView(.vertical) {
-      LazyVStack(alignment: .leading, spacing: Layout.rowSpacing) {
+      LazyVStack(alignment: .leading, spacing: metrics.rowSpacing) {
         FeaturedBanner(item: feed.featured) {
           Button("More Info") {
             select(feed.featured, from: .banner)
@@ -118,10 +119,10 @@ public struct HomeView: View {
           .accessibilityIdentifier("home.shelf.\(shelf.id)")
         }
       }
-      .padding(.bottom, Layout.screenVerticalInset)
+      .padding(.bottom, metrics.screenVerticalInset)
     }
     // The banner bleeds to the screen edges; the banner text and the rows apply
-    // the overscan-safe insets themselves (`Layout.screenHorizontalInset`), so
+    // the overscan-safe insets themselves (`metrics.screenHorizontalInset`), so
     // carousels can scroll all the way to the edge of the TV.
     .ignoresSafeArea(edges: [.horizontal, .top])
     .defaultFocus($isBannerFocused, true)
@@ -173,29 +174,6 @@ public struct HomeView: View {
       get: { focusRequests[shelfID] },
       set: { focusRequests[shelfID] = $0 }
     )
-  }
-}
-
-private struct HomeErrorView: View {
-  let error: RepositoryError
-  let retry: () -> Void
-
-  var body: some View {
-    VStack(spacing: 32) {
-      Text(message)
-        .font(Typography.rowTitle)
-        .foregroundStyle(Palette.primaryText)
-        .multilineTextAlignment(.center)
-      Button("Try Again", action: retry)
-    }
-    .frame(maxWidth: Layout.bannerTextMaxWidth)
-  }
-
-  private var message: String {
-    switch error {
-    case .unavailable: "Can't connect right now. Check your network and try again."
-    default: "Something went wrong while loading. Please try again."
-    }
   }
 }
 

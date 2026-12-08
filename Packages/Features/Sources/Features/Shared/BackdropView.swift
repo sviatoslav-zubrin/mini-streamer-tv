@@ -2,10 +2,12 @@ import DesignSystem
 import Domain
 import SwiftUI
 
-/// Wide artwork filling its container, faded into the background at the bottom
-/// so text drawn on top stays readable. Used behind the Home banner and the Detail header.
+/// Wide artwork filling its container. Used behind the Home banner and the Detail
+/// header, where it fades into the background at the bottom so text drawn on top
+/// stays readable; `showsScrim: false` shows it plain.
 struct BackdropView: View {
   let asset: ImageAsset?
+  var showsScrim = true
 
   @Environment(\.imageURLResolver) private var resolver
   @Environment(\.displayScale) private var displayScale
@@ -18,7 +20,11 @@ struct BackdropView: View {
       ) {
         Rectangle().fill(Palette.placeholder)
       }
-      .overlay { Rectangle().fill(Palette.scrim) }
+      .overlay {
+        if showsScrim {
+          Rectangle().fill(Palette.scrim)
+        }
+      }
     }
     .accessibilityHidden(true)
   }

@@ -19,6 +19,7 @@ public struct CarouselRow<Item: Identifiable, Card: View>: View {
 
   @FocusState private var focusedID: Item.ID?
   @State private var lastFocusedID: Item.ID?
+  @Environment(\.layoutMetrics) private var metrics
 
   /// - Parameter focusRequest: Set it to an item's ID to focus that card (tvOS).
   ///   The row clears it back to `nil` once applied, so a request is used once
@@ -36,15 +37,15 @@ public struct CarouselRow<Item: Identifiable, Card: View>: View {
   }
 
   public var body: some View {
-    VStack(alignment: .leading, spacing: Layout.rowTitleSpacing) {
+    VStack(alignment: .leading, spacing: metrics.rowTitleSpacing) {
       Text(title)
         .font(Typography.rowTitle)
         .foregroundStyle(Palette.primaryText)
-        .padding(.horizontal, Layout.screenHorizontalInset)
+        .padding(.horizontal, metrics.screenHorizontalInset)
         .accessibilityAddTraits(.isHeader)
 
       ScrollView(.horizontal, showsIndicators: false) {
-        LazyHStack(spacing: Layout.cardSpacing) {
+        LazyHStack(spacing: metrics.cardSpacing) {
           ForEach(items) { item in
             card(item)
               #if os(tvOS)
@@ -52,8 +53,8 @@ public struct CarouselRow<Item: Identifiable, Card: View>: View {
               #endif
           }
         }
-        .padding(.horizontal, Layout.screenHorizontalInset)
-        .padding(.vertical, Layout.focusOverflow)
+        .padding(.horizontal, metrics.screenHorizontalInset)
+        .padding(.vertical, metrics.focusOverflow)
       }
       // A scaled-up focused card and its shadow extend past the scroll view's
       // bounds; without this they'd be clipped. The vertical padding above leaves room.
@@ -83,12 +84,12 @@ private struct PreviewItem: Identifiable {
 }
 
 #Preview {
-  VStack(alignment: .leading, spacing: Layout.rowSpacing) {
+  VStack(alignment: .leading, spacing: LayoutMetrics.platformDefault.rowSpacing) {
     ForEach(["Trending", "Popular"], id: \.self) { title in
       CarouselRow(title: title, items: (1...10).map(PreviewItem.init)) { item in
         FocusableCard(action: {}) {
           PosterPlaceholder(title: "\(title) \(item.id)")
-            .frame(width: Layout.posterSize.width, height: Layout.posterSize.height)
+            .frame(width: LayoutMetrics.platformDefault.posterSize.width, height: LayoutMetrics.platformDefault.posterSize.height)
         }
       }
     }

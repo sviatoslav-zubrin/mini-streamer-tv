@@ -36,6 +36,7 @@ private struct FocusableCardBody: View {
   /// Focus of the nearest focusable ancestor, which here is the button itself.
   /// Always `false` on iOS without a keyboard, so iOS only gets press feedback.
   @Environment(\.isFocused) private var isFocused
+  @Environment(\.layoutMetrics) private var metrics
 
   var body: some View {
     let shape = RoundedRectangle(cornerRadius: Layout.cardCornerRadius, style: .continuous)
@@ -47,6 +48,8 @@ private struct FocusableCardBody: View {
           .opacity(isFocused ? 1 : 0)
       }
       .scaleEffect(scale)
+      // Touch feedback: without focus, dimming is the only sign of a press.
+      .opacity(configuration.isPressed && !isFocused ? 0.7 : 1)
       .shadow(
         color: isFocused ? Palette.focusShadow : .clear,
         radius: isFocused ? 24 : 0,
@@ -58,19 +61,19 @@ private struct FocusableCardBody: View {
 
   private var scale: CGFloat {
     if configuration.isPressed { return 1.0 }
-    return isFocused ? Layout.focusScale : 1.0
+    return isFocused ? metrics.focusScale : 1.0
   }
 }
 
 #Preview {
-  HStack(spacing: Layout.cardSpacing) {
+  HStack(spacing: LayoutMetrics.platformDefault.cardSpacing) {
     ForEach(0..<3) { index in
       FocusableCard(action: {}) {
         PosterPlaceholder(title: "Card \(index + 1)")
-          .frame(width: Layout.posterSize.width, height: Layout.posterSize.height)
+          .frame(width: LayoutMetrics.platformDefault.posterSize.width, height: LayoutMetrics.platformDefault.posterSize.height)
       }
     }
   }
-  .padding(Layout.focusOverflow)
+  .padding(LayoutMetrics.platformDefault.focusOverflow)
   .background(Palette.background)
 }

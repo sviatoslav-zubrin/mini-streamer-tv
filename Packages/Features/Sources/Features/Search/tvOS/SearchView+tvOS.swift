@@ -12,6 +12,7 @@ import SwiftUI
 public struct SearchView: View {
   @Bindable private var viewModel: SearchViewModel
   private let onSelect: (MediaItem) -> Void
+  @Environment(\.layoutMetrics) private var metrics
 
   public init(viewModel: SearchViewModel, onSelect: @escaping (MediaItem) -> Void) {
     self.viewModel = viewModel
@@ -22,8 +23,8 @@ public struct SearchView: View {
     ScrollView(.vertical) {
       content
         .frame(maxWidth: .infinity)
-        .padding(.horizontal, Layout.screenHorizontalInset)
-        .padding(.vertical, Layout.focusOverflow)
+        .padding(.horizontal, metrics.screenHorizontalInset)
+        .padding(.vertical, metrics.focusOverflow)
     }
     .scrollClipDisabled()
     .searchable(text: $viewModel.query, prompt: "Movies and shows")
@@ -55,8 +56,8 @@ public struct SearchView: View {
 
   private func resultsGrid(_ items: [MediaItem]) -> some View {
     LazyVGrid(
-      columns: [GridItem(.adaptive(minimum: Layout.posterSize.width), spacing: Layout.cardSpacing)],
-      spacing: Layout.rowSpacing
+      columns: [GridItem(.adaptive(minimum: metrics.posterSize.width), spacing: metrics.cardSpacing)],
+      spacing: metrics.rowSpacing
     ) {
       ForEach(items) { item in
         MediaCard(item: item, identifierPrefix: "search.result") {
@@ -74,7 +75,7 @@ public struct SearchView: View {
       .font(Typography.rowTitle)
       .foregroundStyle(Palette.secondaryText)
       .multilineTextAlignment(.center)
-      .padding(.top, Layout.rowSpacing)
+      .padding(.top, metrics.rowSpacing)
   }
 }
 

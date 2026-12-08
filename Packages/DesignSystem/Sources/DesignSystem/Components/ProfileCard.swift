@@ -41,9 +41,10 @@ private struct ProfileCardLabel: View {
 
   /// The enclosing button's focus; always `false` on iOS without a keyboard.
   @Environment(\.isFocused) private var isFocused
+  @Environment(\.layoutMetrics) private var metrics
 
   var body: some View {
-    let size = CGSize(width: Layout.castProfileSize, height: Layout.castProfileSize)
+    let size = CGSize(width: metrics.castProfileSize, height: metrics.castProfileSize)
 
     VStack(spacing: 12) {
       RemoteImage(url: imageURL, size: size) {
@@ -55,7 +56,7 @@ private struct ProfileCardLabel: View {
           .strokeBorder(Palette.focusBorder, lineWidth: 4)
           .opacity(isFocused ? 1 : 0)
       }
-      .scaleEffect(isFocused ? Layout.focusScale : 1)
+      .scaleEffect(isFocused ? metrics.focusScale : 1)
       .shadow(
         color: isFocused ? Palette.focusShadow : .clear,
         radius: isFocused ? 20 : 0,
@@ -74,17 +75,17 @@ private struct ProfileCardLabel: View {
       .lineLimit(1)
       .multilineTextAlignment(.center)
     }
-    .frame(width: Layout.castCaptionWidth)
+    .frame(width: metrics.castCaptionWidth)
     .animation(.easeOut(duration: 0.18), value: isFocused)
     .accessibilityElement(children: .combine)
   }
 }
 
 #Preview {
-  HStack(spacing: Layout.cardSpacing) {
+  HStack(spacing: LayoutMetrics.platformDefault.cardSpacing) {
     ProfileCard(name: "Timothée Chalamet", subtitle: "Paul Atreides", imageURL: nil, action: {})
     ProfileCard(name: "Zendaya", subtitle: "Chani", imageURL: nil, action: {})
   }
-  .padding(Layout.focusOverflow)
+  .padding(LayoutMetrics.platformDefault.focusOverflow)
   .background(Palette.background)
 }

@@ -24,5 +24,5 @@ public struct PosterPlaceholder: View {
 
 #Preview {
   PosterPlaceholder(title: "The Long Title of a Movie")
-    .frame(width: Layout.posterSize.width, height: Layout.posterSize.height)
+    .frame(width: LayoutMetrics.platformDefault.posterSize.width, height: LayoutMetrics.platformDefault.posterSize.height)
 }

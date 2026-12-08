@@ -1,12 +1,12 @@
-// tvOS only for now, see `AppRootView`.
-#if os(tvOS)
+// Not macOS, see `AppRootView`.
+#if os(tvOS) || os(iOS)
 import Data
 import Domain
 import Features
 import SwiftUI
 import os
 
-/// Navigation shell for tvOS: a top tab bar (Home, Search, About), each content tab with its own
+/// Navigation shell for both apps: a tab bar (Home, Search, About), each content tab with its own
 /// navigation stack pushing Detail, and the player presented full screen over everything.
 ///
 /// Navigation lives in the app shell, not in Features: screens only report

@@ -1,6 +1,5 @@
-// tvOS only for now: `RootView` needs Home, Detail and Search, which have no
-// iOS views yet (roadmap step 7, chunk 3).
-#if os(tvOS)
+// Not macOS: Home, Detail and Search have no macOS views.
+#if os(tvOS) || os(iOS)
 import Data
 import Domain
 import Features

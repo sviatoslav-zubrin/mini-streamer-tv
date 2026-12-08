@@ -15,10 +15,11 @@ struct MediaCard: View {
 
   @Environment(\.imageURLResolver) private var resolver
   @Environment(\.displayScale) private var displayScale
+  @Environment(\.layoutMetrics) private var metrics
 
   var body: some View {
     FocusableCard(action: action) {
-      RemoteImage(url: posterURL, size: Layout.posterSize) {
+      RemoteImage(url: posterURL, size: metrics.posterSize) {
         PosterPlaceholder(title: item.title)
       }
       .overlay(alignment: .bottom) {
@@ -33,12 +34,12 @@ struct MediaCard: View {
   }
 
   private var posterURL: URL? {
-    resolver.url(for: item.poster, pointWidth: Layout.posterSize.width, displayScale: displayScale)
+    resolver.url(for: item.poster, pointWidth: metrics.posterSize.width, displayScale: displayScale)
   }
 }
 
 #Preview {
   MediaCard(item: HomeFeed.sample.shelves[0].items[0], action: {})
-    .padding(Layout.focusOverflow)
+    .padding(LayoutMetrics.platformDefault.focusOverflow)
     .background(Palette.background)
 }

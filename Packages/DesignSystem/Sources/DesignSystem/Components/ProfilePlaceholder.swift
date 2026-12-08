@@ -29,5 +29,5 @@ public struct ProfilePlaceholder: View {
 
 #Preview {
   ProfilePlaceholder(name: "Timothée Chalamet")
-    .frame(width: Layout.castProfileSize, height: Layout.castProfileSize)
+    .frame(width: LayoutMetrics.platformDefault.castProfileSize, height: LayoutMetrics.platformDefault.castProfileSize)
 }

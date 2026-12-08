@@ -62,7 +62,7 @@ public struct RemoteImage<Placeholder: View>: View {
 }
 
 #Preview {
-  RemoteImage(url: nil, size: Layout.posterSize) {
+  RemoteImage(url: nil, size: LayoutMetrics.platformDefault.posterSize) {
     PosterPlaceholder(title: "No Artwork")
   }
 }

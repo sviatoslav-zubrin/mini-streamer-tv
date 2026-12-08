@@ -30,12 +30,14 @@ public struct AboutView: View {
 
   private let info: AboutInfo
 
+  @Environment(\.layoutMetrics) private var metrics
+
   public init(info: AboutInfo) {
     self.info = info
   }
 
   public var body: some View {
-    VStack(alignment: .leading, spacing: Layout.detailSectionSpacing) {
+    VStack(alignment: .leading, spacing: metrics.detailSectionSpacing) {
       VStack(alignment: .leading, spacing: 12) {
         Text(info.appName)
           .font(Typography.detailTitle)
@@ -56,9 +58,9 @@ public struct AboutView: View {
 
       attribution
     }
-    .frame(maxWidth: Layout.detailTextMaxWidth, alignment: .leading)
-    .padding(.horizontal, Layout.screenHorizontalInset)
-    .padding(.vertical, Layout.screenVerticalInset)
+    .frame(maxWidth: metrics.detailTextMaxWidth, alignment: .leading)
+    .padding(.horizontal, metrics.screenHorizontalInset)
+    .padding(.vertical, metrics.screenVerticalInset)
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     .background(Palette.background)
   }

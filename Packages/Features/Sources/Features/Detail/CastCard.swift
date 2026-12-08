@@ -8,6 +8,7 @@ struct CastCard: View {
 
   @Environment(\.imageURLResolver) private var resolver
   @Environment(\.displayScale) private var displayScale
+  @Environment(\.layoutMetrics) private var metrics
 
   var body: some View {
     // Selecting does nothing for now: person pages are out of scope. The card is
@@ -17,12 +18,12 @@ struct CastCard: View {
   }
 
   private var profileURL: URL? {
-    resolver.url(for: member.profile, pointWidth: Layout.castProfileSize, displayScale: displayScale)
+    resolver.url(for: member.profile, pointWidth: metrics.castProfileSize, displayScale: displayScale)
   }
 }
 
 #Preview {
   CastCard(member: MediaDetail.sample.cast[0])
-    .padding(Layout.focusOverflow)
+    .padding(LayoutMetrics.platformDefault.focusOverflow)
     .background(Palette.background)
 }
