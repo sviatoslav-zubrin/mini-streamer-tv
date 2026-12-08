@@ -1,4 +1,5 @@
-// Base build configuration for the MiniStreamerTV target (set in Project ▸ Info ▸ Configurations).
+// Base build configuration for both app targets, MiniStreamerTV and MiniStreamer
+// (set in Project ▸ Info ▸ Configurations).
 //
 // The TMDB token comes from the git-ignored Secrets.xcconfig next to this file.
 // `#include?` makes it optional: without it (fresh clone) the token is empty and
